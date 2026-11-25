@@ -394,13 +394,174 @@ const s5 = [
   p("**Trade-off.** If states later need genuinely different behaviour (for example, different notification rules per state), the table would have to be replaced by full State classes. The table is also simpler to read than to extend with conditions, such as “expire only if there are no pending claims”, which still lives in the service."),
 ];
 
+
+// ===== 6. Implementation and collaboration =====
+const s6 = [
+  h1("6. Implementation and Collaboration"),
+  h2("6.1 Technologies and why we chose them"),
+  table(["Technology", "Used for", "Reason"], [
+    ["Python 3 + Flask 3", "Web application, routing, sessions", "Small and explicit: the request → route → service flow in the sequence diagram is visible in the code, which makes it easy to explain in the live demo. The team already knew Python."],
+    ["Jinja2 templates", "Server-rendered HTML pages", "Comes with Flask. It escapes output automatically, which protects against injected HTML/JavaScript."],
+    ["SQLAlchemy 2 (Flask-SQLAlchemy)", "Data access layer, ORM", "The classes in Figure 4.3 map directly to Python classes. Queries are parameterised (no SQL injection), and changing the database later only needs a different connection string."],
+    ["SQLite", "Persistent storage", "One file, no server to install, and it runs offline on a laptop for the demo (constraint in Section 1.5)."],
+    ["Werkzeug security", "Password hashing", "Salted hashes, as required by NFR2, without extra dependencies."],
+    ["pytest + pytest-cov", "Automated unit and integration tests, coverage", "Flask’s test client lets us test whole HTTP requests without a browser."],
+    ["Git + GitHub (private repository)", "Version control and sharing", "History of every change, one commit per increment, and a remote backup (risk R5)."],
+  ], [3, 3.2, 6]),
+
+  h2("6.2 Implemented modules"),
+  p("The code follows the three layers of Figure 5.1. The whole application is about 940 lines of Python, plus 13 HTML templates and about 530 lines of tests."),
+  table(["Layer", "Module", "Responsibility"], [
+    ["Presentation", "auth.py", "Register, log in, log out; @login_required and @officer_required decorators (NFR2)"],
+    ["Presentation", "items.py", "Search with filters, report a found item with optional photo, item page, member dashboard"],
+    ["Presentation", "claims.py", "Submit a claim; Officer pages for reviewing claims and the hand-over desk"],
+    ["Presentation", "officer.py", "Officer desk, confirming receipt, officer accounts (FR12), “run maintenance now”"],
+    ["Business", "services/item_service.py", "ItemService: report (BR8), confirm receipt, search, expiry (BR5)"],
+    ["Business", "services/claim_service.py", "ClaimService: submit (BR2–BR4), approve (BR1), reject, record collection (BR7), lapse (BR6); BR9"],
+    ["Business", "services/user_service.py", "Registration rules and login check"],
+    ["Data access", "models.py", "User, Item, Claim, ItemEvent; enumerations; transition table and Item.change_status()"],
+    ["Tools", "cli.py", "flask seed (demo data) and flask maintenance (the daily «timer» job)"],
+  ], [2.2, 3.6, 7]),
+  gap(),
+  p("**Key technical decisions:**"),
+  ...bullets([
+    "**Rules only in services.** Routes never change a status directly. They call a service method and show either the result or the BusinessRuleError message. This is the Service Layer pattern from Section 5.3, and it is why the tests can check every rule without a browser.",
+    "**Status changes only through Item.change_status().** It checks the transition table and writes the history row in the same step, so FR11 cannot be forgotten.",
+    "**Double approval is prevented in the database.** Approve uses a conditional update (“set APPROVED where id = c and status = PENDING”) and checks that exactly one row changed. If two officers approve competing claims at the same moment, the second one gets an error instead of a second approval.",
+    "**Security basics.** Passwords are hashed. Every form carries a per-session token (protection against cross-site request forgery). Uploaded photos get random file names and are only served to logged-in users. The private detail is only passed to Officer templates.",
+    "**Configurable rule parameters.** The retention period (30 days), pickup period (7 days) and pending-claim limit (3) are configuration values, so the university can change them without code changes.",
+  ]),
+
+  h2("6.3 Collaboration and version control"),
+  p("The project lives in a private GitHub repository (github.com/manyahdam/campusfind). The repository contains the application, the scripts that generate this report and the UML diagrams, and the tests. Each increment from Section 3.3 was committed as one milestone commit."),
+  todo("Describe how YOUR team actually worked: who wrote which parts, how you split tasks (task board, chat group, meetings), whether you used branches and pull requests or worked on main, and how you reviewed each other’s code. Each member should commit under their own GitHub account from now on, so their contribution is visible in the history (Section 9)."),
+
+  h2("6.4 Implementation status"),
+  table(["Feature", "Requirement", "Status"], [
+    ["Register, log in, log out, two roles", "FR1", "Completed"],
+    ["Report a found item with private detail and photo", "FR2, FR3", "Completed"],
+    ["Officer confirms receipt", "FR4", "Completed"],
+    ["Search and filters", "FR5", "Completed"],
+    ["Submit claim with rules BR2–BR4", "FR6", "Completed"],
+    ["Review claims: approve (BR1) / reject with reason", "FR7", "Completed"],
+    ["Hand-over with ID check (BR7)", "FR8", "Completed"],
+    ["Member dashboard (reported items, claims, deadlines)", "FR9", "Completed"],
+    ["Expiry (BR5) and pickup lapse (BR6)", "FR10", "Completed — runs as a daily command or from the Officer desk; scheduling it with cron on a server is not set up"],
+    ["Item status history", "FR11", "Completed"],
+    ["Officers create officer accounts", "FR12", "Completed (creating only; deactivating an officer is not implemented)"],
+    ["Usability check with 3 test users", "NFR4", "Not yet done"],
+    ["E-mail notifications, SSO, image matching, mobile app", "—", "Not implemented (out of scope, Section 1.4)"],
+  ], [5.5, 1.8, 5]),
+];
+
+// ===== 7. Testing and evaluation =====
+const s7 = [
+  h1("7. Testing and Evaluation"),
+  h2("7.1 Test approach"),
+  p("We tested at the three levels that fit a layered web application:"),
+  ...bullets([
+    "**Unit tests (business and data layers).** These call ItemService, ClaimService and the state machine directly, without HTTP. Most business rules are tested here, because the rules live in the services (Section 5.3). Boundary values are tested on both sides, for example exactly 3 pending claims (allowed) and a 4th (refused).",
+    "**Integration tests (all layers through HTTP).** Flask’s test client sends real requests to the routes, with a fresh temporary database for every test. These tests check what unit tests cannot: access control (NFR2), that the private detail never appears in any page a Member can open (NFR3), and complete flows such as claim → approve → dashboard.",
+    "**System / acceptance tests (running application).** We started the real server with demo data and walked through the acceptance criteria of US1 and US2 as Member and Officer, using browser sessions and scripted HTTP requests.",
+  ]),
+  p("In total there are **51 automated tests**, and all of them pass. They cover **88%** of the application code and 88–96% of the service layer, which meets NFR6 (at least 70%). Tests run with: python -m pytest --cov=campusfind."),
+
+  h2("7.2 Test cases"),
+  table(["Test ID / level", "Condition or input", "Expected result", "Actual result", "Status"], [
+    ["T01 / unit", "Member reports an item with today’s date (boundary of BR8)", "Item stored with status Reported", "As expected", "Pass"],
+    ["T02 / unit", "Date found is tomorrow (invalid, BR8)", "Rejected: “date found cannot be in the future”; nothing stored", "As expected", "Pass"],
+    ["T03 / unit", "Every status → every other status (36 combinations)", "Only the 7 transitions in the table succeed; all others raise InvalidTransition (NFR5)", "As expected", "Pass"],
+    ["T04 / unit", "Member claims an item they reported (BR2)", "Claim refused", "As expected", "Pass"],
+    ["T05 / unit", "Member claims the same item again after a rejection (BR3)", "Refused: “already claimed”", "As expected", "Pass"],
+    ["T06 / unit", "Member with 3 pending claims submits a 3rd, then a 4th (BR4 boundary)", "3rd accepted, 4th refused", "As expected", "Pass"],
+    ["T07 / unit", "Two pending claims; officer approves one (BR1)", "One Approved, the other Rejected automatically; item Awaiting pickup", "As expected", "Pass"],
+    ["T08 / unit", "Officer approves a claim that was already rejected by BR1", "Error “already been decided”; nothing changes", "As expected", "Pass"],
+    ["T09 / unit", "Officer approves their own claim (BR9)", "Refused; a second officer can approve it", "As expected", "Pass"],
+    ["T10 / unit", "Hand-over without ticking the ID check (BR7, E4)", "Refused; item stays Awaiting pickup", "As expected", "Pass"],
+    ["T11 / unit", "Approval 7 days + 1 minute old vs 6 days 23 hours old (BR6 boundary)", "First lapses and the item returns to Available; second unchanged", "As expected", "Pass"],
+    ["T12 / unit", "Item available for 31 days vs 29 days; another with a pending claim for 40 days (BR5, E2)", "Only the 31-day item expires", "As expected", "Pass"],
+    ["T13 / integration", "Member opens officer pages and posts to approve/confirm URLs (NFR2)", "HTTP 403 on every request", "As expected", "Pass"],
+    ["T14 / integration", "Member opens search, item page and dashboard for an item with a private detail (NFR3)", "Private detail not in any response; the officer’s page shows it", "As expected", "Pass"],
+    ["T15 / integration", "Full flow: claim → approve → member dashboard", "Dashboard shows Approved and “bring your campus ID”", "As expected", "Pass"],
+    ["T16 / system", "Search with all filters over 5,000 items (NFR1)", "Under 1 second", "About 0.14 s, including inserting the items", "Pass"],
+    ["T17 / system", "Live server: two members claim one item; officer approves one; hand-over with ID check", "Matches activity diagram Figure 4.2 end to end", "As expected", "Pass"],
+    ["T18 / acceptance", "3 first-time users report an item without help (NFR4)", "Each finishes in under 3 minutes", "Not yet carried out", "Not run"],
+  ], [1.9, 3.6, 3.4, 2.1, 1.2]),
+  gap(),
+  todo("Run T18 with three classmates before the presentation, time them, and record the real result here, even if someone takes longer than 3 minutes."),
+
+  h2("7.3 Defects found and limitations"),
+  p("**Defect D1 (found by the tests in Increment 1, fixed).** When an Officer reported an item, the system tried to make it Available immediately. But the new item had no status yet, because the database default is only applied when the row is saved. The state machine then failed with an error. The integration test for NFR3 exposed it. We fixed it by setting the Reported status explicitly when the item is created. This is a good example of a test finding a bug that clicking through the user interface as a Member would never have shown."),
+  p("**Design gap D2 (found while coding Increment 2, fixed).** Officers are also Members, so an Officer could claim an item and approve their own claim. We added business rule BR9 (separation of duties) and a test for it (T09)."),
+  p("**Known limitations:**"),
+  ...bullets([
+    "There are no automated browser (end-to-end UI) tests. Pages are checked through their HTTP responses, but how they look and behave in real browsers was only checked manually.",
+    "Search returns all matching items on one page. This is fine for hundreds of items, but it needs pagination for thousands.",
+    "The daily maintenance job must be scheduled outside the application (cron or Windows Task Scheduler), or triggered by an Officer.",
+    "There is no password reset, no account deactivation, and no limit on repeated failed logins.",
+  ]),
+];
+
+// ===== 8. Quality, maintenance and future evolution =====
+const s8 = [
+  h1("8. Quality, Maintenance and Future Evolution"),
+  h2("8.1 Two key quality attributes"),
+  p("**Security and privacy.** The value of CampusFind depends on returning items only to their real owners (O2), so the private detail must stay secret, and only Officers may decide claims. Design: role checks are in one decorator (@officer_required), the private detail is only rendered in Officer templates, and passwords are hashed. Forms carry an anti-forgery token, and all database access is parameterised. Tests: T13 checks HTTP 403 on every Officer action for Members, and T14 checks that the private detail appears in no page a Member can open. These tests run on every change, so a future template edit cannot leak it without a test failing."),
+  p("**Maintainability (including testability).** The course team, or later students, should be able to change rules safely. Design: every business rule exists once, in a service (Service Layer), and the item lifecycle is one table (State pattern). Rule parameters such as 30 days, 7 days and 3 claims are configuration values. Tests: 51 automated tests with 88% coverage, including both sides of every numeric boundary, so changing a rule shows exactly which behaviour changed."),
+
+  h2("8.2 A realistic future change: e-mail notifications"),
+  p("The most requested missing feature is that the owner should not have to keep checking the dashboard. The change: “When a claim is approved, rejected or about to lapse, e-mail the claimant. When a new item matches a category the member is watching, e-mail them.”"),
+  table(["Affected part", "Expected impact"], [
+    ["Requirements", "New FRs (notify on claim decision, reminder 2 days before the pickup deadline, optional “watch a category”). A new NFR on delivery, e.g. sent within 5 minutes, and a privacy rule (no private detail in e-mails)."],
+    ["Components", "A new NotificationService in the business layer behind an interface, so tests can use a fake sender. ClaimService calls it after approve, reject and lapse. An external e-mail service appears in the architecture (already shown dashed in Figure 5.1). The maintenance job sends the reminders."],
+    ["Data", "A new Notification table (recipient, type, sent_at, status) to avoid sending duplicates and to retry failures; optionally a CategoryWatch table."],
+    ["Tests", "Unit tests with the fake sender (right person, right moment, never the private detail); a test that a failing e-mail does not roll back the approval; updated sequence diagram and test-case table."],
+  ], [2.5, 9.5]),
+  gap(),
+  p("Because the rules are already centralised in the services, the change touches about three methods in ClaimService plus the new service. The routes and templates hardly change, which is the benefit we expected from the Service Layer."),
+
+  h2("8.3 Known technical limitation / debt"),
+  p("**Time-based rules depend on an external scheduler.** Expiry (BR5) and lapse (BR6) only happen when the maintenance job runs. If nobody schedules it, an approval can stay valid after 7 days and the item stays blocked. The Officer button reduces the risk, but the proper fix is either a scheduled job on the server, or checking deadlines at the moment the data is read. A second debt item is that datetimes are stored and shown in UTC; showing them in the campus time zone needs a small change in the templates."),
+];
+
+// ===== 9. Conclusion, contributions and references =====
+const s9 = [
+  h1("9. Conclusion, Contributions and References"),
+  h2("9.1 What was achieved"),
+  p("We built CampusFind, a working lost-and-found portal that implements all twelve functional requirements and the complete process from reporting a found item to handing it to its verified owner. The requirements, UML models, architecture and code use the same names and rules, and 51 automated tests check the business rules, access control and privacy. The two measurable performance and maintainability targets (NFR1, NFR6) are met. Still incomplete: the usability test with real users (NFR4), scheduling the daily job on a server, and the items listed as limitations in Section 7.3."),
+  h2("9.2 Lessons learned"),
+  ...bullets([
+    "Writing the business rules as a numbered list before coding made the tests almost write themselves: each rule became one or two test cases with clear boundaries.",
+    "Tests found a defect (D1) that manual clicking would not have found, and coding revealed a missing rule (BR9). Models are a starting point, not the final truth, and must be updated when the code teaches us something.",
+    "Keeping diagrams in the same repository as the code, generated from a script, made it realistic to keep them consistent after changes (for example the 0..1 multiplicity of ItemEvent’s actor).",
+  ]),
+  todo("Add one or two lessons in your own words. Examiners can tell generic lessons from real ones."),
+  h2("9.3 Individual contributions"),
+  table(["Member", "Contribution"], [
+    ["[Member 1]", "[ ]"],
+    ["[Member 2]", "[ ]"],
+    ["[Member 3]", "[ ]"],
+  ], [3, 9]),
+  todo("Each member writes their own row: what they designed, wrote, tested and presented. This must match the git history and what you say in the presentation."),
+  h2("9.4 Use of AI tools"),
+  p("In line with the university’s academic-integrity rules, we disclose that we used an AI coding assistant (Anthropic’s Claude, via Claude Code) during this project. It was used to [draft parts of the report text, generate the UML and architecture diagrams from our requirements, write application code and tests, and explain concepts]. We reviewed, ran and tested all generated material, made the design decisions ourselves, and every member can explain the code and models in their own words."),
+  todo("Edit this paragraph so it states precisely and honestly how your team used the AI assistant and what you did yourselves. Check your course’s policy on AI tools; if the instructor has rules about it, follow them and mention them here."),
+  h2("9.5 References"),
+  ...bullets([
+    "Sommerville, I. (2016). Software Engineering (10th ed.). Pearson. Process models, requirements engineering, testing.",
+    "Fowler, M. (2002). Patterns of Enterprise Application Architecture. Addison-Wesley. Service Layer pattern.",
+    "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley. State pattern.",
+    "Object Management Group (2017). OMG Unified Modeling Language (UML), Version 2.5.1.",
+    "Flask documentation, https://flask.palletsprojects.com/ (version 3.0).",
+    "SQLAlchemy documentation, https://docs.sqlalchemy.org/ (version 2.0).",
+    "OWASP Foundation. Cross-Site Request Forgery Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/",
+  ]),
+  todo("Add your course textbook / lecture notes if they differ from Sommerville, and any other sources you actually used."),
+];
+
 // ===== remaining sections — placeholders to be filled as we progress =====
 const later = (title, items) => [h1(title), todo("This section will be written after the corresponding work is done."), ...bullets(items)];
 const rest = [
-  ...later("6. Implementation and Collaboration", ["Modules and technologies", "Collaboration and version control", "Completed / partial / not implemented features"]),
-  ...later("7. Testing and Evaluation", ["Test approach (unit, integration, system)", "Test-case table (at least 6 cases)", "Defects and limitations"]),
-  ...later("8. Quality, Maintenance and Future Evolution", ["Two quality attributes and how they are addressed", "One realistic future change and its impact", "Known technical debt"]),
-  ...later("9. Conclusion, Contributions and References", ["Achievements and what remains", "Lessons learned", "Individual contributions", "References and disclosure of AI-tool assistance"]),
 ];
 
 // ---------- document ----------
@@ -429,7 +590,7 @@ const doc = new Document({
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT,
       children: [new TextRun({ text: "CampusFind — Project Report  ·  Page ", color: "777777", size: 18 }),
         new TextRun({ children: [PageNumber.CURRENT], color: "777777", size: 18 })] })] }) },
-    children: [...titlePage, ...toc, ...s1, ...s2, ...s3, ...s4, ...s5, ...rest],
+    children: [...titlePage, ...toc, ...s1, ...s2, ...s3, ...s4, ...s5, ...s6, ...s7, ...s8, ...s9, ...rest],
   }],
 });
 
