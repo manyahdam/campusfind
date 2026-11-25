@@ -9,7 +9,7 @@ from werkzeug.utils import secure_filename
 
 from . import db
 from .auth import login_required
-from .models import Category, Item, ItemStatus
+from .models import Category, Claim, Item, ItemStatus
 from .services import BusinessRuleError
 from .services.item_service import PUBLIC_STATUSES, ItemService
 
@@ -97,14 +97,18 @@ def photo(name):
 @login_required
 def detail(item_id):
     item = db.get_or_404(Item, item_id)
-    # Members only see public items, plus items they reported themselves.
-    if not (g.user.is_officer or item.status in PUBLIC_STATUSES or item.reporter_id == g.user.id):
+    my_claim = Claim.query.filter_by(item_id=item.id, claimant_id=g.user.id).first()
+    # Members only see public items, plus items they reported or claimed themselves.
+    if not (g.user.is_officer or item.status in PUBLIC_STATUSES
+            or item.reporter_id == g.user.id or my_claim is not None):
         abort(404)
-    return render_template("items/detail.html", item=item)
+    can_claim = item.is_claimable() and my_claim is None and item.reporter_id != g.user.id
+    return render_template("items/detail.html", item=item, my_claim=my_claim, can_claim=can_claim)
 
 
 @bp.route("/dashboard")
 @login_required
 def dashboard():
     reported = Item.query.filter_by(reporter_id=g.user.id).order_by(Item.reported_at.desc()).all()
-    return render_template("dashboard.html", reported=reported)
+    claims = Claim.query.filter_by(claimant_id=g.user.id).order_by(Claim.created_at.desc()).all()
+    return render_template("dashboard.html", reported=reported, claims=claims)

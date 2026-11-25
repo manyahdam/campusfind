@@ -37,13 +37,13 @@ To start from an empty database, delete `instance/campusfind.db`.
 
 | Layer | Files |
 |---|---|
-| Presentation | `campusfind/auth.py`, `items.py`, `officer.py`, `templates/` |
-| Business | `campusfind/services/` — `ItemService`, `UserService` (ClaimService in Increment 2) |
+| Presentation | `campusfind/auth.py`, `items.py`, `claims.py`, `officer.py`, `templates/` |
+| Business | `campusfind/services/` — `ItemService`, `ClaimService`, `UserService` |
 | Data access | `campusfind/models.py` — User, Item, Claim, ItemEvent, status state machine |
 | CLI | `campusfind/cli.py` — `seed`, `maintenance` |
 
 ## Increments
 
 - [x] **Increment 1** — accounts and roles, report found item, officer confirms receipt, search, expiry job
-- [ ] **Increment 2** — claims, officer review (approve/reject), BR1–BR4
+- [x] **Increment 2** — claims, officer review (approve/reject), BR1–BR4, BR9
 - [ ] **Increment 3** — collection, 7-day lapse (BR6), member claim dashboard, more tests

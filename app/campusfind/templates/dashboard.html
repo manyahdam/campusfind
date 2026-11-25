@@ -17,6 +17,15 @@
 </section>
 <section class="card">
   <h2>My claims</h2>
-  <p class="muted">Claiming items arrives in Increment 2.</p>
+  {% if claims %}
+  <table>
+    <tr><th>Item</th><th>Claimed</th><th>Status</th><th>Details</th></tr>
+    {% for c in claims %}
+    <tr><td><a href="{{ url_for('items.detail', item_id=c.item.id) }}">{{ c.item.title }}</a></td>
+        <td>{{ c.created_at.strftime('%d %b %Y') }}</td><td>{{ status_badge(c.status) }}</td>
+        <td>{% if c.status.name == 'APPROVED' %}Collect at the office with your campus ID.{% elif c.reason %}{{ c.reason }}{% else %}<span class="muted">Waiting for an officer.</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">You have not claimed any items. <a href="{{ url_for('items.search') }}">Search found items</a>.</p>{% endif %}
 </section>
 {% endblock %}

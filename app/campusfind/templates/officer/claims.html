@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, status_badge %}
+{% block title %}Review claims{% endblock %}
+{% block content %}
+<h1>Review claims</h1>
+<p class="muted">Compare each claim with the item's private detail. Approving one claim automatically rejects the other pending claims for the same item.</p>
+{% for item, claims in by_item.items() %}
+<section class="card">
+  <h2><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a> {{ status_badge(item.status) }}</h2>
+  <div class="officer-box"><strong>Private detail:</strong> {{ item.private_detail }}</div>
+  <table>
+    <tr><th>Claimant</th><th>Their description</th><th>Submitted</th><th>Decision</th></tr>
+    {% for c in claims %}
+    <tr>
+      <td>{{ c.claimant.name }}<br><span class="muted">{{ c.claimant.email }}</span></td>
+      <td>{{ c.description }}</td>
+      <td>{{ c.created_at.strftime('%d %b %H:%M') }}</td>
+      <td class="decide">
+        {% if c.claimant_id == g.user.id %}
+          <span class="muted">Your own claim — another officer must decide.</span>
+        {% else %}
+        <form method="post" action="{{ url_for('claims.approve', claim_id=c.id) }}">{{ csrf() }}
+          <button class="primary small">Approve</button></form>
+        <form method="post" action="{{ url_for('claims.reject', claim_id=c.id) }}" class="reject-form">{{ csrf() }}
+          <input name="reason" placeholder="Reason for rejection" required>
+          <button class="danger small">Reject</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% else %}
+<section class="card"><p>No pending claims. 🎉</p></section>
+{% endfor %}
+{% endblock %}

@@ -227,6 +227,7 @@ const s2 = [
     ["BR6", "An Approved claim must be collected within 7 days. Otherwise it lapses and the item becomes Available again."],
     ["BR7", "Only an Officer may approve claims or record collections, and the claimant must show a campus ID card at collection."],
     ["BR8", "The date found cannot be in the future."],
+    ["BR9", "An Officer cannot decide (approve or reject) their own claim; another Officer must do it. This separation of duties was added during Increment 2 when we noticed that Officers are also Members."],
   ], [1, 11]),
   gap(),
   p("**Item lifecycle:** Reported → Available → Claim pending → Awaiting pickup → Collected. An item can also go from Available (or Claim pending with no approved claim) to Expired. This lifecycle is modelled as a state attribute in the class diagram (Section 4) and drives most business rules."),

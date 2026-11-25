@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import status_badge %}
+{% from "_macros.html" import status_badge, csrf %}
 {% block title %}{{ item.title }}{% endblock %}
 {% block content %}
 <article class="card detail">
@@ -18,11 +18,43 @@
       <span class="muted">Reported by {{ item.reporter.name }} ({{ item.reporter.email }})</span>
     </div>
     {% endif %}
+    {% if my_claim %}
+      <div class="flash info">You claimed this item on {{ my_claim.created_at.strftime('%d %b %Y') }}. Status: {{ status_badge(my_claim.status) }}
+        {% if my_claim.reason %}<br>Reason: {{ my_claim.reason }}{% endif %}
+        {% if my_claim.status.name == 'APPROVED' %}<br><strong>Please collect it at the Lost-and-Found office within {{ config.PICKUP_DAYS }} days and bring your campus ID card.</strong>{% endif %}
+      </div>
+    {% elif item.reporter_id == g.user.id %}
+      <p class="muted">You reported this item.</p>
+    {% endif %}
     {% if item.status.name == 'REPORTED' %}
       <p class="flash info">Waiting for the Lost-and-Found office to confirm it has received this item.</p>
     {% endif %}
   </div>
 </article>
+{% if can_claim %}
+<section class="card">
+  <h2>Is this yours?</h2>
+  <p class="muted">Describe the item so an officer can check it is really yours. Mention something that is not in the public description
+     (a mark, a sticker, what is inside, …). You can claim each item only once.</p>
+  <form method="post" action="{{ url_for('claims.submit', item_id=item.id) }}">
+    {{ csrf() }}
+    <label>Your description <textarea name="description" rows="3" minlength="10" required></textarea></label>
+    <button class="primary">Claim this item</button>
+  </form>
+</section>
+{% endif %}
+{% if g.user.is_officer and item.claims %}
+<section class="card">
+  <h2>Claims</h2>
+  <table>
+    <tr><th>Claimant</th><th>Description</th><th>Status</th><th>Decided by</th></tr>
+    {% for c in item.claims %}
+    <tr><td>{{ c.claimant.name }}</td><td>{{ c.description }}</td><td>{{ status_badge(c.status) }}</td>
+        <td>{{ c.decided_by.name if c.decided_by else '—' }}{% if c.reason %}<br><span class="muted">{{ c.reason }}</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
 {% if g.user.is_officer %}
 <section class="card">
   <h2>History</h2>

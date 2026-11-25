@@ -38,9 +38,10 @@ def create_app(test_config=None):
 
     db.init_app(app)
 
-    from . import auth, items, officer, cli
+    from . import auth, items, claims, officer, cli
     app.register_blueprint(auth.bp)
     app.register_blueprint(items.bp)
+    app.register_blueprint(claims.bp)
     app.register_blueprint(officer.bp)
     cli.register(app)
 

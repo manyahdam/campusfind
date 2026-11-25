@@ -4,6 +4,11 @@
 {% block content %}
 <h1>Officer desk</h1>
 <section class="card">
+  <h2>Claims to review ({{ pending_claims }})</h2>
+  {% if pending_claims %}<p><a class="button" href="{{ url_for('claims.pending') }}">Review pending claims →</a></p>
+  {% else %}<p>No claims waiting.</p>{% endif %}
+</section>
+<section class="card">
   <h2>Reported items waiting for hand-in ({{ to_confirm|length }})</h2>
   <p class="muted">Confirm an item when it is physically in the office. Only then can owners find and claim it.</p>
   {% if to_confirm %}

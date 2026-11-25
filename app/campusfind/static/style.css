@@ -68,3 +68,7 @@ td form { margin: 0; }
 .s-awaiting_pickup, .s-approved { background: #e0ecff; color: #1d4ed8; }
 .s-collected { background: #ede9fe; color: #5b21b6; }
 .s-expired, .s-rejected, .s-lapsed { background: #f1f3f5; color: #6b7280; }
+.decide { min-width: 260px; }
+.decide form { margin-bottom: 6px; }
+.reject-form { display: flex; gap: 6px; }
+.reject-form input { margin: 0; }
