@@ -1,0 +1,21 @@
+# Node (report/diagram build tools)
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# App runtime data
+app/instance/
+app/uploads/*
+!app/uploads/.gitkeep
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+~$*.docx
