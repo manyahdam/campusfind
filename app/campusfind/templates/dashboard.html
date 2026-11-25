@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<h1>My dashboard</h1>
+<section class="card">
+  <h2>Items I reported</h2>
+  {% if reported %}
+  <table>
+    <tr><th>Item</th><th>Found</th><th>Status</th></tr>
+    {% for item in reported %}
+    <tr><td><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a></td>
+        <td>{{ item.date_found.strftime('%d %b %Y') }}</td><td>{{ status_badge(item.status) }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">You have not reported any items yet. <a href="{{ url_for('items.report') }}">Report one</a>.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>My claims</h2>
+  <p class="muted">Claiming items arrives in Increment 2.</p>
+</section>
+{% endblock %}

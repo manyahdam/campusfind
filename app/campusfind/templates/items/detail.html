@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<article class="card detail">
+  {% if item.photo_path %}<img src="{{ url_for('items.photo', name=item.photo_path) }}" alt="Photo of {{ item.title }}">{% endif %}
+  <div>
+    <h1>{{ item.title }} {{ status_badge(item.status) }}</h1>
+    <dl>
+      <dt>Category</dt><dd>{{ item.category.value }}</dd>
+      <dt>Found at</dt><dd>{{ item.location_found }}</dd>
+      <dt>Date found</dt><dd>{{ item.date_found.strftime('%d %B %Y') }}</dd>
+      {% if item.description %}<dt>Description</dt><dd>{{ item.description }}</dd>{% endif %}
+    </dl>
+    {% if g.user.is_officer %}
+    <div class="officer-box">
+      <strong>Officer only — private detail:</strong> {{ item.private_detail }}<br>
+      <span class="muted">Reported by {{ item.reporter.name }} ({{ item.reporter.email }})</span>
+    </div>
+    {% endif %}
+    {% if item.status.name == 'REPORTED' %}
+      <p class="flash info">Waiting for the Lost-and-Found office to confirm it has received this item.</p>
+    {% endif %}
+  </div>
+</article>
+{% if g.user.is_officer %}
+<section class="card">
+  <h2>History</h2>
+  <table>
+    <tr><th>When (UTC)</th><th>Change</th><th>By</th><th>Note</th></tr>
+    {% for e in item.events %}
+    <tr><td>{{ e.timestamp.strftime('%d %b %Y %H:%M') }}</td>
+        <td>{{ e.from_status.value if e.from_status else '—' }} → {{ e.to_status.value }}</td>
+        <td>{{ e.actor.name if e.actor else 'System' }}</td><td>{{ e.note }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+{% endblock %}

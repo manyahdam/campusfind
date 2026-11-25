@@ -257,7 +257,7 @@ function save(name, w, h, body) {
   b += line(660, event.y, 660, iB) + head(660, event.y, 660, iB, "diamond");
   b += mult(668, iB + 24, "1") + mult(668, event.y - 8, "0..*") + lbl(652, (iB + event.y) / 2 + 8, "history", "end");
   b += poly([[820, 490], [870, 490], [870, 22], [190, 22], [190, 50]]);
-  b += mult(828, 482, "0..*") + mult(196, 42, "1") + lbl(530, 16, "◀ performed by");
+  b += mult(828, 482, "0..*") + mult(196, 42, "0..1") + lbl(530, 16, "◀ performed by");
   b += arrow([[500, 720], [200, 720], [200, cB]], { dash: true, head: "open" });
   b += text(208, 712, "«use»", { size: 12, anchor: "start" });
   b += arrow([[840, 700], [890, 700], [890, 240], [820, 240]], { dash: true, head: "open" });

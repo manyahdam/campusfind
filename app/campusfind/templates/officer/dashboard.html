@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Officer desk{% endblock %}
+{% block content %}
+<h1>Officer desk</h1>
+<section class="card">
+  <h2>Reported items waiting for hand-in ({{ to_confirm|length }})</h2>
+  <p class="muted">Confirm an item when it is physically in the office. Only then can owners find and claim it.</p>
+  {% if to_confirm %}
+  <table>
+    <tr><th>Item</th><th>Found at</th><th>Reported by</th><th>Private detail</th><th></th></tr>
+    {% for item in to_confirm %}
+    <tr><td><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a></td>
+        <td>{{ item.location_found }}, {{ item.date_found.strftime('%d %b') }}</td>
+        <td>{{ item.reporter.name }}</td><td>{{ item.private_detail }}</td>
+        <td><form method="post" action="{{ url_for('officer.confirm', item_id=item.id) }}">{{ csrf() }}<button class="primary small">Confirm received</button></form></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>Nothing waiting.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Expired items ({{ expired|length }})</h2>
+  <p class="muted">Unclaimed for more than {{ config.RETENTION_DAYS }} days. They can be donated or disposed of.</p>
+  {% if expired %}
+  <ul>{% for item in expired %}<li><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a> — found {{ item.date_found.strftime('%d %b %Y') }}</li>{% endfor %}</ul>
+  {% else %}<p>None.</p>{% endif %}
+</section>
+{% endblock %}

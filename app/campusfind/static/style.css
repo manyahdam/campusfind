@@ -1,0 +1,70 @@
+:root {
+  --navy: #1a3a56; --teal: #1f6f8b; --bg: #f4f7f9; --card: #fff; --ink: #1f2933;
+  --muted: #637381; --line: #dde3e8; --ok: #e6f4ea; --err: #fdecea; --info: #e8f1f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--teal); }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { color: var(--navy); margin: 0 0 16px; }
+h2 { color: var(--navy); font-size: 1.15rem; margin: 0 0 8px; }
+
+.topbar { background: var(--navy); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 24px; }
+.brand { color: #fff; font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.brand span { color: #8fd3e8; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.topbar nav a, .topbar button.link { color: #dbe8f0; text-decoration: none; font-size: .95rem; }
+.topbar nav a:hover, .topbar button.link:hover { color: #fff; }
+.officer-link { background: #2b5a80; padding: 4px 10px; border-radius: 6px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.narrow { max-width: 520px; margin: 0 auto 18px; }
+.muted { color: var(--muted); }
+small { color: var(--muted); font-weight: normal; display: block; }
+
+form label { display: block; margin-bottom: 14px; font-weight: 600; font-size: .95rem; }
+input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #c4cdd5; border-radius: 6px; font: inherit; }
+button, .button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid #c4cdd5; background: #fff; cursor: pointer; text-decoration: none; color: var(--ink); display: inline-block; }
+button.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+button.primary:hover { background: var(--navy); }
+button.danger { background: #b42318; border-color: #b42318; color: #fff; }
+button.small { padding: 4px 10px; font-size: .9rem; }
+button.link { background: none; border: none; padding: 0; cursor: pointer; }
+form.inline { display: inline; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.filters input, .filters select { width: auto; flex: 1 1 150px; margin: 0; }
+.inline-label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: normal; }
+.inline-label input { flex: 1 1 130px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.item { text-decoration: none; color: inherit; padding: 14px; transition: box-shadow .15s; }
+.item:hover { box-shadow: 0 4px 14px rgba(26, 58, 86, .12); }
+.item img, .noimg { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; background: #e3ecf1; }
+.noimg { display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.item h3 { margin: 10px 0 4px; font-size: 1.05rem; }
+.item p { margin: 0 0 8px; font-size: .9rem; }
+
+.detail { display: flex; flex-wrap: wrap; gap: 24px; }
+.detail img { max-width: 320px; width: 100%; border-radius: 8px; }
+.detail > div { flex: 1 1 300px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+dt { font-weight: 600; color: var(--muted); }
+dd { margin: 0; }
+.officer-box { background: #fff8dc; border: 1px solid #ecd98b; border-radius: 8px; padding: 12px; margin-top: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; }
+td form { margin: 0; }
+
+.flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; background: var(--info); }
+.flash.success { background: var(--ok); }
+.flash.error { background: var(--err); }
+
+.badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; background: #e3ecf1; color: var(--navy); }
+.s-available { background: #e6f4ea; color: #1e6b34; }
+.s-claim_pending, .s-pending { background: #fff4cc; color: #8a6100; }
+.s-awaiting_pickup, .s-approved { background: #e0ecff; color: #1d4ed8; }
+.s-collected { background: #ede9fe; color: #5b21b6; }
+.s-expired, .s-rejected, .s-lapsed { background: #f1f3f5; color: #6b7280; }

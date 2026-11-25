@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Report a found item{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Report a found item</h1>
+  <form method="post" enctype="multipart/form-data">
+    {{ csrf() }}
+    <label>Title <input name="title" maxlength="100" value="{{ form.get('title', '') }}" placeholder="e.g. Black leather wallet" required></label>
+    <label>Category
+      <select name="category" required>
+        <option value="">Choose…</option>
+        {% for c in categories %}<option value="{{ c.name }}" {% if form.get('category') == c.name %}selected{% endif %}>{{ c.value }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Where was it found? <input name="location_found" value="{{ form.get('location_found', '') }}" placeholder="e.g. Library, 2nd floor" required></label>
+    <label>Date found <input type="date" name="date_found" max="{{ today }}" value="{{ form.get('date_found', today) }}" required></label>
+    <label>Public description <textarea name="description" rows="3" placeholder="What everyone can see">{{ form.get('description', '') }}</textarea></label>
+    <label>Private identifying detail
+      <small>Only officers see this. Owners must describe it to prove the item is theirs.</small>
+      <input name="private_detail" value="{{ form.get('private_detail', '') }}" placeholder="e.g. initials engraved on the back" required>
+    </label>
+    <label>Photo <small>(optional, max 5 MB)</small><input type="file" name="photo" accept="image/*"></label>
+    <button class="primary">Report item</button>
+  </form>
+</section>
+{% endblock %}

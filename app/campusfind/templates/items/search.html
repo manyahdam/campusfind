@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Found items</h1>
+<form class="filters card" method="get">
+  <input name="q" placeholder="Keyword, e.g. wallet" value="{{ args.get('q', '') }}">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.name }}" {% if args.get('category') == c.name %}selected{% endif %}>{{ c.value }}</option>{% endfor %}
+  </select>
+  <input name="location" placeholder="Location" value="{{ args.get('location', '') }}">
+  <label class="inline-label">From <input type="date" name="date_from" value="{{ args.get('date_from', '') }}"></label>
+  <label class="inline-label">To <input type="date" name="date_to" value="{{ args.get('date_to', '') }}"></label>
+  <button class="primary">Search</button>
+  <a class="button" href="{{ url_for('items.search') }}">Clear</a>
+</form>
+<p class="muted">{{ items|length }} item{{ '' if items|length == 1 else 's' }} found</p>
+<div class="grid">
+  {% for item in items %}
+  <a class="item card" href="{{ url_for('items.detail', item_id=item.id) }}">
+    {% if item.photo_path %}<img src="{{ url_for('items.photo', name=item.photo_path) }}" alt="">{% else %}<div class="noimg">{{ item.category.value }}</div>{% endif %}
+    <h3>{{ item.title }}</h3>
+    <p class="muted">{{ item.location_found }} · {{ item.date_found.strftime('%d %b %Y') }}</p>
+    {{ status_badge(item.status) }}
+  </a>
+  {% else %}
+  <p>No items match your search. Try fewer filters, or check again later.</p>
+  {% endfor %}
+</div>
+{% endblock %}

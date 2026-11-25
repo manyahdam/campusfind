@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create an account</h1>
+  <form method="post">
+    {{ csrf() }}
+    <label>Full name <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>Campus e-mail <input type="email" name="email" value="{{ form.get('email', '') }}" required></label>
+    <label>Password <small>(at least 8 characters)</small><input type="password" name="password" minlength="8" required></label>
+    <button class="primary">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}

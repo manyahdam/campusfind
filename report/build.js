@@ -270,7 +270,7 @@ const s4 = [
 
   h2("4.3 Class diagram"),
   ...figure("3_class.png", "Figure 4.3 — Class diagram (domain model and service)"),
-  p("The domain has four persistent classes. A User reports Items and submits Claims, and an Officer decides Claims. Item and Claim are linked by composition because a claim cannot exist without its item, and the same is true for ItemEvent, which records the status history needed by FR11. The status of an item and a claim is an enumeration, so the lifecycle from Section 2.6 is explicit. Constraints in braces show rules such as {≤ today} for BR8 and {officers only} for NFR3. ClaimService is not a database table. It holds the business rules in one place (see Section 5) and uses Item and Claim."),
+  p("The domain has four persistent classes. A User reports Items and submits Claims, and an Officer decides Claims. Each ItemEvent is performed by at most one User (0..1), because the daily maintenance job also changes statuses as the system. Item and Claim are linked by composition because a claim cannot exist without its item, and the same is true for ItemEvent, which records the status history needed by FR11. The status of an item and a claim is an enumeration, so the lifecycle from Section 2.6 is explicit. Constraints in braces show rules such as {≤ today} for BR8 and {officers only} for NFR3. ClaimService is not a database table. It holds the business rules in one place (see Section 5) and uses Item and Claim."),
 
   h2("4.4 Sequence diagram — an Officer approves a claim"),
   ...figure("4_sequence_approve.png", "Figure 4.4 — Sequence diagram for “Approve claim” (US2)"),
