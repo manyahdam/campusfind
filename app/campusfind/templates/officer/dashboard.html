@@ -1,12 +1,25 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Officer desk{% endblock %}
+{% block title %}Officer desk<section class="card">
+  <h2>Administration</h2>
+  <p><a class="button" href="{{ url_for('officer.users') }}">Officer accounts</a></p>
+  <form method="post" action="{{ url_for('officer.maintenance') }}">{{ csrf() }}
+    <button>Run daily maintenance now</button>
+    <span class="muted">Lapses approvals older than {{ config.PICKUP_DAYS }} days and expires items unclaimed for {{ config.RETENTION_DAYS }} days. Normally runs automatically once a day.</span>
+  </form>
+</section>
+{% endblock %}
 {% block content %}
 <h1>Officer desk</h1>
 <section class="card">
   <h2>Claims to review ({{ pending_claims }})</h2>
   {% if pending_claims %}<p><a class="button" href="{{ url_for('claims.pending') }}">Review pending claims →</a></p>
   {% else %}<p>No claims waiting.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Waiting for pickup ({{ pickups }})</h2>
+  {% if pickups %}<p><a class="button" href="{{ url_for('claims.pickups') }}">Hand-over desk →</a></p>
+  {% else %}<p>No approved items waiting to be collected.</p>{% endif %}
 </section>
 <section class="card">
   <h2>Reported items waiting for hand-in ({{ to_confirm|length }})</h2>

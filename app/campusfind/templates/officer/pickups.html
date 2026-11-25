@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Hand-over desk{% endblock %}
+{% block content %}
+<h1>Hand-over desk</h1>
+<p class="muted">Approved claims waiting for the owner. Check the campus ID card before handing an item over.
+  Approvals that are not collected within {{ pickup_days }} days lapse automatically and the item goes back to search.</p>
+{% for c in waiting %}
+{% set deadline = c.decided_at + timedelta(days=pickup_days) %}
+<section class="card">
+  <h2><a href="{{ url_for('items.detail', item_id=c.item.id) }}">{{ c.item.title }}</a></h2>
+  <dl>
+    <dt>Owner</dt><dd>{{ c.claimant.name }} ({{ c.claimant.email }})</dd>
+    <dt>Approved</dt><dd>{{ c.decided_at.strftime('%d %b %Y') }} by {{ c.decided_by.name }}</dd>
+    <dt>Collect by</dt><dd>{{ deadline.strftime('%d %b %Y') }}
+      {% set left = (deadline - now).days %}<span class="badge {{ 's-pending' if left < 2 else 's-available' }}">{{ left if left > 0 else 0 }} day{{ '' if left == 1 else 's' }} left</span></dd>
+    <dt>Their description</dt><dd>{{ c.description }}</dd>
+  </dl>
+  {% if c.claimant_id == g.user.id %}
+    <p class="muted">This is your own claim — another officer must hand it over.</p>
+  {% else %}
+  <form method="post" action="{{ url_for('claims.collect', claim_id=c.id) }}" class="collect-form">{{ csrf() }}
+    <label class="check"><input type="checkbox" name="id_checked" value="yes" required>
+      I checked the campus ID card of <strong>{{ c.claimant.name }}</strong></label>
+    <button class="primary">Record hand-over</button>
+  </form>
+  {% endif %}
+</section>
+{% else %}
+<section class="card"><p>No items waiting for pickup.</p></section>
+{% endfor %}
+{% endblock %}

@@ -1,9 +1,9 @@
 """Presentation layer: claim routes (":ClaimRoutes" in the sequence diagram, Figure 4.4)."""
-from flask import Blueprint, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, current_app, flash, g, redirect, render_template, request, url_for
 
 from . import db
 from .auth import login_required, officer_required
-from .models import Claim, ClaimStatus, Item
+from .models import Claim, ClaimStatus, Item, utcnow
 from .services import BusinessRuleError
 from .services.claim_service import ClaimService
 
@@ -45,6 +45,28 @@ def approve(claim_id):
     except BusinessRuleError as e:
         flash(str(e), "error")
     return redirect(url_for("claims.pending"))
+
+
+@bp.route("/officer/pickups")
+@officer_required
+def pickups():
+    """Approved claims waiting for the owner to come to the office."""
+    waiting = (Claim.query.filter(Claim.status == ClaimStatus.APPROVED, Claim.collected_at.is_(None))
+               .order_by(Claim.decided_at).all())
+    return render_template("officer/pickups.html", waiting=waiting, now=utcnow(),
+                           pickup_days=current_app.config["PICKUP_DAYS"])
+
+
+@bp.route("/officer/claims/<int:claim_id>/collect", methods=["POST"])
+@officer_required
+def collect(claim_id):
+    claim = db.get_or_404(Claim, claim_id)
+    try:
+        ClaimService.record_collection(g.user, claim, id_checked=request.form.get("id_checked") == "yes")
+        flash(f"“{claim.item.title}” handed over to {claim.claimant.name}. Item closed.", "success")
+    except BusinessRuleError as e:
+        flash(str(e), "error")
+    return redirect(url_for("claims.pickups"))
 
 
 @bp.route("/officer/claims/<int:claim_id>/reject", methods=["POST"])

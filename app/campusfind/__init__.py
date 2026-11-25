@@ -47,6 +47,8 @@ def create_app(test_config=None):
 
     _setup_csrf(app)
     _setup_errors(app)
+    from datetime import timedelta
+    app.jinja_env.globals["timedelta"] = timedelta
 
     with app.app_context():
         from . import models  # noqa: F401  (registers tables)

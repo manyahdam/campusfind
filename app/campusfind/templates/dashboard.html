@@ -23,7 +23,7 @@
     {% for c in claims %}
     <tr><td><a href="{{ url_for('items.detail', item_id=c.item.id) }}">{{ c.item.title }}</a></td>
         <td>{{ c.created_at.strftime('%d %b %Y') }}</td><td>{{ status_badge(c.status) }}</td>
-        <td>{% if c.status.name == 'APPROVED' %}Collect at the office with your campus ID.{% elif c.reason %}{{ c.reason }}{% else %}<span class="muted">Waiting for an officer.</span>{% endif %}</td></tr>
+        <td>{% if c.status.name == 'APPROVED' and c.collected_at %}Collected on {{ c.collected_at.strftime('%d %b %Y') }}.{% elif c.status.name == 'APPROVED' %}Collect at the office with your campus ID by <strong>{{ (c.decided_at + timedelta(days=config.PICKUP_DAYS)).strftime('%d %b %Y') }}</strong>.{% elif c.reason %}{{ c.reason }}{% else %}<span class="muted">Waiting for an officer.</span>{% endif %}</td></tr>
     {% endfor %}
   </table>
   {% else %}<p class="muted">You have not claimed any items. <a href="{{ url_for('items.search') }}">Search found items</a>.</p>{% endif %}

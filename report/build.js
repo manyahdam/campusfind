@@ -223,7 +223,7 @@ const s2 = [
     ["BR2", "A Member cannot claim an item that they reported themselves."],
     ["BR3", "A Member may submit only one claim per item. After a rejection they cannot claim the same item again."],
     ["BR4", "A Member may have at most 3 Pending claims at the same time (prevents “claim everything” abuse)."],
-    ["BR5", "An item stays Available for at most 30 days. After that it becomes Expired and can no longer be claimed."],
+    ["BR5", "An item stays Available for at most 30 days. After that it becomes Expired and can no longer be claimed. The 30-day period restarts whenever an item returns to Available (after all claims are rejected or an approval lapses), so a later owner still has a fair chance to find it."],
     ["BR6", "An Approved claim must be collected within 7 days. Otherwise it lapses and the item becomes Available again."],
     ["BR7", "Only an Officer may approve claims or record collections, and the claimant must show a campus ID card at collection."],
     ["BR8", "The date found cannot be in the future."],

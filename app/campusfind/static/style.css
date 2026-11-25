@@ -72,3 +72,7 @@ td form { margin: 0; }
 .decide form { margin-bottom: 6px; }
 .reject-form { display: flex; gap: 6px; }
 .reject-form input { margin: 0; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: normal; }
+.check input { width: auto; margin: 0; }
+.collect-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.collect-form .check { margin: 0; }

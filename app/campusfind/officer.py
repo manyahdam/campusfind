@@ -1,11 +1,13 @@
 """Presentation layer: Officer-only pages."""
-from flask import Blueprint, flash, g, redirect, render_template, url_for
+from flask import Blueprint, flash, g, redirect, render_template, request, url_for
 
 from . import db
 from .auth import officer_required
-from .models import Claim, ClaimStatus, Item, ItemStatus
+from .models import Claim, ClaimStatus, Item, ItemStatus, Role, User
 from .services import BusinessRuleError
+from .services.claim_service import ClaimService
 from .services.item_service import ItemService
+from .services.user_service import UserService
 
 bp = Blueprint("officer", __name__, url_prefix="/officer")
 
@@ -16,8 +18,36 @@ def dashboard():
     to_confirm = Item.query.filter_by(status=ItemStatus.REPORTED).order_by(Item.reported_at).all()
     expired = Item.query.filter_by(status=ItemStatus.EXPIRED).order_by(Item.date_found).all()
     pending_claims = Claim.query.filter_by(status=ClaimStatus.PENDING).count()
+    pickups = Claim.query.filter(Claim.status == ClaimStatus.APPROVED, Claim.collected_at.is_(None)).count()
     return render_template("officer/dashboard.html", to_confirm=to_confirm, expired=expired,
-                           pending_claims=pending_claims)
+                           pending_claims=pending_claims, pickups=pickups)
+
+
+@bp.route("/maintenance", methods=["POST"])
+@officer_required
+def maintenance():
+    """Same as the daily `flask maintenance` job; handy for the demo."""
+    lapsed = ClaimService.lapse_uncollected()
+    expired = ItemService.expire_old_items()
+    flash(f"Maintenance done: {lapsed} approval(s) lapsed, {expired} item(s) expired.", "info")
+    return redirect(url_for("officer.dashboard"))
+
+
+@bp.route("/users", methods=["GET", "POST"])
+@officer_required
+def users():
+    """FR12: officers create other officer accounts (no self-registration as officer)."""
+    form = {}
+    if request.method == "POST":
+        form = request.form
+        try:
+            new = UserService.register(form.get("email"), form.get("name"), form.get("password"), role=Role.OFFICER)
+            flash(f"Officer account created for {new.name}. Give them the password in person.", "success")
+            return redirect(url_for("officer.users"))
+        except BusinessRuleError as e:
+            flash(str(e), "error")
+    officers = User.query.filter_by(role=Role.OFFICER).order_by(User.name).all()
+    return render_template("officer/users.html", officers=officers, form=form)
 
 
 @bp.route("/items/<int:item_id>/confirm", methods=["POST"])

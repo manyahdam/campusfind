@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Officer accounts{% endblock %}
+{% block content %}
+<h1>Officer accounts</h1>
+<section class="card">
+  <h2>Current officers</h2>
+  <ul>{% for o in officers %}<li>{{ o.name }} — {{ o.email }}{% if o.id == g.user.id %} <span class="muted">(you)</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+<section class="card narrow">
+  <h2>Create an officer account</h2>
+  <form method="post">
+    {{ csrf() }}
+    <label>Full name <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>E-mail <input type="email" name="email" value="{{ form.get('email', '') }}" required></label>
+    <label>Initial password <small>(at least 8 characters; give it to the new officer in person)</small>
+      <input type="password" name="password" minlength="8" required></label>
+    <button class="primary">Create officer</button>
+  </form>
+</section>
+{% endblock %}

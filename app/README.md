@@ -23,7 +23,8 @@ Demo accounts (created by `seed`):
 | Member  | ayse@campus.edu      | student123  |
 | Member  | mehmet@campus.edu    | student123  |
 
-Daily job for the time-based rules (expiry, BR5): `.venv/bin/flask --app campusfind maintenance`
+Daily job for the time-based rules (lapse BR6, expiry BR5): `.venv/bin/flask --app campusfind maintenance`
+(Officers can also trigger it from the Officer desk, which is handy during a demo.)
 
 To start from an empty database, delete `instance/campusfind.db`.
 
@@ -31,6 +32,7 @@ To start from an empty database, delete `instance/campusfind.db`.
 
 ```bash
 .venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q --cov=campusfind     # with coverage report
 ```
 
 ## Code map (layers from report Section 5)
@@ -46,4 +48,4 @@ To start from an empty database, delete `instance/campusfind.db`.
 
 - [x] **Increment 1** — accounts and roles, report found item, officer confirms receipt, search, expiry job
 - [x] **Increment 2** — claims, officer review (approve/reject), BR1–BR4, BR9
-- [ ] **Increment 3** — collection, 7-day lapse (BR6), member claim dashboard, more tests
+- [x] **Increment 3** — hand-over desk with ID check (BR7), 7-day lapse (BR6), officer accounts (FR12), maintenance button, performance + coverage tests

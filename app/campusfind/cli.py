@@ -9,6 +9,7 @@ import click
 
 from . import db
 from .models import Category, Role, User
+from .services.claim_service import ClaimService
 from .services.item_service import ItemService
 from .services.user_service import UserService
 
@@ -16,9 +17,10 @@ from .services.user_service import UserService
 def register(app):
     @app.cli.command("maintenance")
     def maintenance():
-        """Expire unclaimed items (BR5)."""
+        """Lapse uncollected approvals (BR6), then expire unclaimed items (BR5)."""
+        lapsed = ClaimService.lapse_uncollected()
         expired = ItemService.expire_old_items()
-        click.echo(f"Expired {expired} item(s).")
+        click.echo(f"Lapsed {lapsed} approval(s). Expired {expired} item(s).")
 
     @app.cli.command("seed")
     def seed():
