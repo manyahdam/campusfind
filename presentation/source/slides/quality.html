@@ -10,12 +10,12 @@
 </div>
 <div class="card">
 <p class="card-label">MAINTAINABILITY</p>
-<p class="card-text">Each rule lives once, in a service; the lifecycle is one table; 30 days, 7 days and 3 claims are settings. 51 tests show exactly what a change breaks.</p>
+<p class="card-text">Each rule lives once, in a service; the lifecycle is one table; 30 days, 7 days and 3 claims are settings. 88 tests show exactly what a change breaks.</p>
 </div>
 </div>
 <div class="card hl grow">
 <p class="card-label">FUTURE CHANGE · E-MAIL NOTIFICATIONS</p>
 <p class="card-text"><b>Requirements:</b> notify on decision, remind 2 days before the pickup deadline. <b>Components:</b> a new NotificationService called from ClaimService. <b>Data:</b> a Notification table to avoid duplicates. <b>Tests:</b> a fake sender; never e-mail the private detail.</p>
 </div>
-<aside>Two quality attributes, each with how the design AND the tests address it. Then the future change: because the rules are already in the services, e-mail touches about three methods plus one new service; routes and templates barely change. That’s the payoff of the Service Layer. Mention the main technical debt: time-based rules depend on an external scheduler.</aside>
+<aside>Two quality attributes, each with how the design AND the tests address it. Then the future change: because the rules are already in the services, e-mail touches about three methods plus one new service; routes and templates barely change. That’s the payoff of the Service Layer. Mention the main technical debt: SQLite allows one writer at a time, so a busier deployment would move to PostgreSQL (a configuration change).</aside>
 </section>

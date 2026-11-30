@@ -5,19 +5,19 @@
 </div>
 <table>
 <tr class="hdr"><th style="width:20%">Layer</th><th style="width:40%">Files</th><th>Highlights</th></tr>
-<tr><td>Presentation</td><td>auth.py · items.py · claims.py · officer.py · 13 templates</td><td>@officer_required, form token, input checks</td></tr>
-<tr class="band"><td>Business</td><td>services/claim_service.py · item_service.py · user_service.py</td><td>All nine business rules, one transaction per use case</td></tr>
+<tr><td>Presentation</td><td>auth.py · items.py · claims.py · officer.py · 14 templates</td><td>@officer_required, form token, input checks</td></tr>
+<tr class="band"><td>Business</td><td>services/ claim · item · user · maintenance</td><td>All nine business rules, one transaction per use case</td></tr>
 <tr><td>Data access</td><td>models.py</td><td>User, Item, Claim, ItemEvent, transition table</td></tr>
-<tr class="band"><td>Tools</td><td>cli.py</td><td>flask seed (demo data), flask maintenance (daily job)</td></tr>
+<tr class="band"><td>Tools</td><td>cli.py</td><td>flask seed (demo data), flask maintenance (also runs by itself daily)</td></tr>
 </table>
 <div class="row">
 <p class="pill">Python 3 · Flask 3</p>
 <p class="pill">SQLAlchemy 2</p>
 <p class="pill">SQLite</p>
 <p class="pill">Jinja2</p>
-<p class="pill">pytest</p>
-<p class="pill">Git + GitHub</p>
+<p class="pill">pytest · Playwright</p>
+<p class="pill">GitHub Actions</p>
 </div>
-<p class="small muted">About 940 lines of Python, 13 templates, 530 lines of tests. One commit per increment.</p>
+<p class="small muted">About 1,200 lines of Python, 14 templates, 1,000 lines of tests. Small commits, one per feature.</p>
 <aside>Open the project in the editor now and show the folder structure: it mirrors the three layers. Show one short piece of real code: ClaimService.approve in services/claim_service.py, especially the conditional update that prevents double approval, and ALLOWED_TRANSITIONS in models.py. Explain why Flask (small, explicit, we knew Python) and SQLite (runs offline for the demo). Describe how the team worked with Git.</aside>
 </section>

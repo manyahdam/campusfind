@@ -406,21 +406,24 @@ const s6 = [
     ["SQLite", "Persistent storage", "One file, no server to install, and it runs offline on a laptop for the demo (constraint in Section 1.5)."],
     ["Werkzeug security", "Password hashing", "Salted hashes, as required by NFR2, without extra dependencies."],
     ["pytest + pytest-cov", "Automated unit and integration tests, coverage", "Flask’s test client lets us test whole HTTP requests without a browser."],
-    ["Git + GitHub (private repository)", "Version control and sharing", "History of every change, one commit per increment, and a remote backup (risk R5)."],
+    ["Playwright", "Browser (system) tests", "Drives a real Chromium browser through the demo workflow, with the real forms and CSRF protection switched on."],
+    ["GitHub Actions", "Continuous integration", "Runs every test, including the browser tests, on each push, so a broken change is noticed at once."],
+    ["Git + GitHub (private repository)", "Version control and sharing", "History of every change, small commits per feature, issues and milestones for planning, and a remote backup (risk R5)."],
   ], [3, 3.2, 6]),
 
   h2("6.2 Implemented modules"),
-  p("The code follows the three layers of Figure 5.1. The whole application is about 940 lines of Python, plus 13 HTML templates and about 530 lines of tests."),
+  p("The code follows the three layers of Figure 5.1. The whole application is about 1,200 lines of Python, plus 14 HTML templates and about 1,000 lines of tests."),
   table(["Layer", "Module", "Responsibility"], [
-    ["Presentation", "auth.py", "Register, log in, log out; @login_required and @officer_required decorators (NFR2)"],
-    ["Presentation", "items.py", "Search with filters, report a found item with optional photo, item page, member dashboard"],
+    ["Presentation", "auth.py", "Register, log in, log out, change password; @login_required and @officer_required decorators (NFR2)"],
+    ["Presentation", "items.py", "Paged search with filters, report a found item with optional photo, item page, member dashboard"],
     ["Presentation", "claims.py", "Submit a claim; Officer pages for reviewing claims and the hand-over desk"],
-    ["Presentation", "officer.py", "Officer desk, confirming receipt, officer accounts (FR12), “run maintenance now”"],
+    ["Presentation", "officer.py", "Officer desk, confirming receipt, officer accounts (FR12) and deactivation, password resets, “run maintenance now”"],
     ["Business", "services/item_service.py", "ItemService: report (BR8), confirm receipt, search, expiry (BR5)"],
     ["Business", "services/claim_service.py", "ClaimService: submit (BR2–BR4), approve (BR1), reject, record collection (BR7), lapse (BR6); BR9"],
-    ["Business", "services/user_service.py", "Registration rules and login check"],
+    ["Business", "services/user_service.py", "Registration and login; officer deactivation; password change and office reset"],
+    ["Business", "services/maintenance.py", "MaintenanceService: runs lapse (BR6) then expiry (BR5); runs by itself once a day"],
     ["Data access", "models.py", "User, Item, Claim, ItemEvent; enumerations; transition table and Item.change_status()"],
-    ["Tools", "cli.py", "flask seed (demo data) and flask maintenance (the daily «timer» job)"],
+    ["Tools", "cli.py", "flask seed (demo data) and flask maintenance (the daily «timer» job, also run automatically)"],
   ], [2.2, 3.6, 7]),
   gap(),
   p("**Key technical decisions:**"),
@@ -433,7 +436,8 @@ const s6 = [
   ]),
 
   h2("6.3 Collaboration and version control"),
-  p("The project lives in a private GitHub repository (github.com/manyahdam/campusfind). The repository contains the application, the scripts that generate this report and the UML diagrams, and the tests. Each increment from Section 3.3 was committed as one milestone commit."),
+  p("The project lives in a private GitHub repository (github.com/manyahdam/campusfind). The repository contains the application, the scripts that generate this report and the UML diagrams, and the tests. Each increment from Section 3.3 was committed as one milestone commit; the later improvements were committed one feature at a time."),
+  p("Work is tracked with GitHub issues: one issue per user story, feature or defect, using templates that ask for acceptance criteria and the related requirement numbers. Issues are grouped into milestones that match the iterations (Iteration 0, Increments 1–3, Improvements, Final delivery), and labelled by type, area and MoSCoW priority. GitHub Actions runs the full test suite on every push. Changes are made on a branch and merged through a pull request that names the issue it closes."),
   todo("Describe how YOUR team actually worked: who wrote which parts, how you split tasks (task board, chat group, meetings), whether you used branches and pull requests or worked on main, and how you reviewed each other’s code. Each member should commit under their own GitHub account from now on, so their contribution is visible in the history (Section 9)."),
 
   h2("6.4 Implementation status"),
@@ -446,9 +450,11 @@ const s6 = [
     ["Review claims: approve (BR1) / reject with reason", "FR7", "Completed"],
     ["Hand-over with ID check (BR7)", "FR8", "Completed"],
     ["Member dashboard (reported items, claims, deadlines)", "FR9", "Completed"],
-    ["Expiry (BR5) and pickup lapse (BR6)", "FR10", "Completed — runs as a daily command or from the Officer desk; scheduling it with cron on a server is not set up"],
+    ["Expiry (BR5) and pickup lapse (BR6)", "FR10", "Completed — runs automatically once a day, by command, or from the Officer desk"],
     ["Item status history", "FR11", "Completed"],
-    ["Officers create officer accounts", "FR12", "Completed (creating only; deactivating an officer is not implemented)"],
+    ["Officers create officer accounts", "FR12", "Completed, including deactivating and reactivating officer accounts"],
+    ["Paged search results", "FR5", "Completed (added after Increment 3)"],
+    ["Change password; reset at the office desk", "FR1, NFR2", "Completed (added after Increment 3)"],
     ["Usability check with 3 test users", "NFR4", "Not yet done"],
     ["E-mail notifications, SSO, image matching, mobile app", "—", "Not implemented (out of scope, Section 1.4)"],
   ], [5.5, 1.8, 5]),
@@ -462,9 +468,9 @@ const s7 = [
   ...bullets([
     "**Unit tests (business and data layers).** These call ItemService, ClaimService and the state machine directly, without HTTP. Most business rules are tested here, because the rules live in the services (Section 5.3). Boundary values are tested on both sides, for example exactly 3 pending claims (allowed) and a 4th (refused).",
     "**Integration tests (all layers through HTTP).** Flask’s test client sends real requests to the routes, with a fresh temporary database for every test. These tests check what unit tests cannot: access control (NFR2), that the private detail never appears in any page a Member can open (NFR3), and complete flows such as claim → approve → dashboard.",
-    "**System / acceptance tests (running application).** We started the real server with demo data and walked through the acceptance criteria of US1 and US2 as Member and Officer, using browser sessions and scripted HTTP requests.",
+    "**System / acceptance tests (running application).** Browser tests with Playwright start the real server with a fresh database and drive Chromium through the acceptance criteria of US1 and US2 as three users, with CSRF protection on. They also check the office password reset and that members are refused officer pages. We additionally walked through the workflow by hand before the presentation.",
   ]),
-  p("In total there are **51 automated tests**, and all of them pass. They cover **88%** of the application code and 88–96% of the service layer, which meets NFR6 (at least 70%). Tests run with: python -m pytest --cov=campusfind."),
+  p("In total there are **88 automated tests** (84 unit and integration tests and 4 browser tests), and all of them pass. They cover **91%** of the application code and 91–100% of the service layer, which meets NFR6 (at least 70%). Tests run with: python -m pytest --cov=campusfind. GitHub Actions runs the same command on every push."),
 
   h2("7.2 Test cases"),
   table(["Test ID / level", "Condition or input", "Expected result", "Actual result", "Status"], [
@@ -486,6 +492,10 @@ const s7 = [
     ["T16 / system", "Search with all filters over 5,000 items (NFR1)", "Under 1 second", "About 0.14 s, including inserting the items", "Pass"],
     ["T17 / system", "Live server: two members claim one item; officer approves one; hand-over with ID check", "Matches activity diagram Figure 4.2 end to end", "As expected", "Pass"],
     ["T18 / acceptance", "3 first-time users report an item without help (NFR4)", "Each finishes in under 3 minutes", "Not yet carried out", "Not run"],
+    ["T19 / unit", "25 items, 12 per page; page 99 and page −5 requested", "3 pages (12 + 12 + 1); invalid pages fall back to a valid page", "As expected", "Pass"],
+    ["T20 / integration", "Officer deactivates another officer who is logged in", "Their next request goes to the login page; login shows “deactivated”", "As expected", "Pass"],
+    ["T21 / integration", "Member logs in with a temporary password from the office", "Every page redirects to “change password” until a new one is set", "As expected", "Pass"],
+    ["T22 / system", "Browser: three users run the wallet workflow; hand-over without the ID tick", "Item collected; browser refuses to submit without the tick (BR7)", "As expected", "Pass"],
   ], [1.9, 3.6, 3.4, 2.1, 1.2]),
   gap(),
   todo("Run T18 with three classmates before the presentation, time them, and record the real result here, even if someone takes longer than 3 minutes."),
@@ -493,12 +503,13 @@ const s7 = [
   h2("7.3 Defects found and limitations"),
   p("**Defect D1 (found by the tests in Increment 1, fixed).** When an Officer reported an item, the system tried to make it Available immediately. But the new item had no status yet, because the database default is only applied when the row is saved. The state machine then failed with an error. The integration test for NFR3 exposed it. We fixed it by setting the Reported status explicitly when the item is created. This is a good example of a test finding a bug that clicking through the user interface as a Member would never have shown."),
   p("**Design gap D2 (found while coding Increment 2, fixed).** Officers are also Members, so an Officer could claim an item and approve their own claim. We added business rule BR9 (separation of duties) and a test for it (T09)."),
+  p("**Defect D3 (found while improving the system, fixed).** On the Officer desk, the Administration card (the maintenance button and the link to officer accounts) had been placed inside the template block for the page title. The browser therefore treated it as title text and never showed it. Because no test looked at that page’s content, it went unnoticed. We moved the card and added a regression test."),
   p("**Known limitations:**"),
   ...bullets([
-    "There are no automated browser (end-to-end UI) tests. Pages are checked through their HTTP responses, but how they look and behave in real browsers was only checked manually.",
-    "Search returns all matching items on one page. This is fine for hundreds of items, but it needs pagination for thousands.",
-    "The daily maintenance job must be scheduled outside the application (cron or Windows Task Scheduler), or triggered by an Officer.",
-    "There is no password reset, no account deactivation, and no limit on repeated failed logins.",
+    "The usability test (T18, NFR4) has not been carried out yet.",
+    "SQLite allows one writer at a time. This is fine for one office, but a larger deployment would move to PostgreSQL (a configuration change, because all access goes through SQLAlchemy).",
+    "There is no limit on repeated failed logins, and times are shown in UTC.",
+    "No e-mail notifications (out of scope); owners check their dashboard.",
   ]),
 ];
 
@@ -507,7 +518,7 @@ const s8 = [
   h1("8. Quality, Maintenance and Future Evolution"),
   h2("8.1 Two key quality attributes"),
   p("**Security and privacy.** The value of CampusFind depends on returning items only to their real owners (O2), so the private detail must stay secret, and only Officers may decide claims. Design: role checks are in one decorator (@officer_required), the private detail is only rendered in Officer templates, and passwords are hashed. Forms carry an anti-forgery token, and all database access is parameterised. Tests: T13 checks HTTP 403 on every Officer action for Members, and T14 checks that the private detail appears in no page a Member can open. These tests run on every change, so a future template edit cannot leak it without a test failing."),
-  p("**Maintainability (including testability).** The course team, or later students, should be able to change rules safely. Design: every business rule exists once, in a service (Service Layer), and the item lifecycle is one table (State pattern). Rule parameters such as 30 days, 7 days and 3 claims are configuration values. Tests: 51 automated tests with 88% coverage, including both sides of every numeric boundary, so changing a rule shows exactly which behaviour changed."),
+  p("**Maintainability (including testability).** The course team, or later students, should be able to change rules safely. Design: every business rule exists once, in a service (Service Layer), and the item lifecycle is one table (State pattern). Rule parameters such as 30 days, 7 days and 3 claims are configuration values. Tests: 88 automated tests with 91% coverage, including both sides of every numeric boundary, so changing a rule shows exactly which behaviour changed."),
 
   h2("8.2 A realistic future change: e-mail notifications"),
   p("The most requested missing feature is that the owner should not have to keep checking the dashboard. The change: “When a claim is approved, rejected or about to lapse, e-mail the claimant. When a new item matches a category the member is watching, e-mail them.”"),
@@ -521,18 +532,19 @@ const s8 = [
   p("Because the rules are already centralised in the services, the change touches about three methods in ClaimService plus the new service. The routes and templates hardly change, which is the benefit we expected from the Service Layer."),
 
   h2("8.3 Known technical limitation / debt"),
-  p("**Time-based rules depend on an external scheduler.** Expiry (BR5) and lapse (BR6) only happen when the maintenance job runs. If nobody schedules it, an approval can stay valid after 7 days and the item stays blocked. The Officer button reduces the risk, but the proper fix is either a scheduled job on the server, or checking deadlines at the moment the data is read. A second debt item is that datetimes are stored and shown in UTC; showing them in the campus time zone needs a small change in the templates."),
+  p("**Single-writer database and UTC times.** SQLite serialises writes. That is acceptable for one Lost-and-Found office, but more offices or heavy use would need PostgreSQL; because all data access goes through SQLAlchemy, this is mainly a change of the connection string plus a proper migration tool instead of our small column-adding step. A second debt item is that datetimes are stored and shown in UTC; showing them in the campus time zone needs a small change in the templates."),
+  p("An earlier debt item, that the time-based rules depended on an external scheduler, was paid off after Increment 3: the application now runs the maintenance job itself on the first request after 24 hours, and records when it last ran."),
 ];
 
 // ===== 9. Conclusion, contributions and references =====
 const s9 = [
   h1("9. Conclusion, Contributions and References"),
   h2("9.1 What was achieved"),
-  p("We built CampusFind, a working lost-and-found portal that implements all twelve functional requirements and the complete process from reporting a found item to handing it to its verified owner. The requirements, UML models, architecture and code use the same names and rules, and 51 automated tests check the business rules, access control and privacy. The two measurable performance and maintainability targets (NFR1, NFR6) are met. Still incomplete: the usability test with real users (NFR4), scheduling the daily job on a server, and the items listed as limitations in Section 7.3."),
+  p("We built CampusFind, a working lost-and-found portal that implements all twelve functional requirements and the complete process from reporting a found item to handing it to its verified owner. The requirements, UML models, architecture and code use the same names and rules, and 88 automated tests, including browser tests run on every push, check the business rules, access control and privacy. The two measurable performance and maintainability targets (NFR1, NFR6) are met. After the three increments we also closed the main limitations we had found: automatic daily maintenance, paged search, officer deactivation, password change and reset, and browser tests. Still incomplete: the usability test with real users (NFR4) and the items listed as limitations in Section 7.3."),
   h2("9.2 Lessons learned"),
   ...bullets([
     "Writing the business rules as a numbered list before coding made the tests almost write themselves: each rule became one or two test cases with clear boundaries.",
-    "Tests found a defect (D1) that manual clicking would not have found, and coding revealed a missing rule (BR9). Models are a starting point, not the final truth, and must be updated when the code teaches us something.",
+    "Tests found a defect (D1) that manual clicking would not have found, coding revealed a missing rule (BR9), and a page nobody tested hid a bug (D3) until we added a test for it. Models are a starting point, not the final truth, and must be updated when the code teaches us something.",
     "Keeping diagrams in the same repository as the code, generated from a script, made it realistic to keep them consistent after changes (for example the 0..1 multiplicity of ItemEvent’s actor).",
   ]),
   todo("Add one or two lessons in your own words. Examiners can tell generic lessons from real ones."),
