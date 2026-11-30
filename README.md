@@ -71,8 +71,8 @@ docs/           screenshots
 
 | Member | Main responsibility |
 |---|---|
-| [Member 1] | Requirements, accounts and items |
-| [Member 2] | UML models, architecture, claim rules |
-| [Member 3] | Officer workflows and testing |
+| Rojhat İsmet Kayık (250113011124) | Requirements, accounts and items |
+| Mehmet Emre Altıntaş (250113011128) | UML models, architecture, claim rules |
+| AIBIBULA XIALIPAER (230101011031) | Officer workflows and testing |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.

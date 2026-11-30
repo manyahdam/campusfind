@@ -62,7 +62,7 @@ const titlePage = [
     children: [new TextRun({ text: "Software Engineering — Semester Team Project Report", size: 26 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1200 },
     children: [new TextRun({ text: "[Course code] · [Semester / Year]", size: 24, color: "777777" })] }),
-  ...["[Member 1 — Name, Student ID]", "[Member 2 — Name, Student ID]", "[Member 3 — Name, Student ID]"].map((t) =>
+  ...["Rojhat İsmet Kayık — 250113011124", "Mehmet Emre Altıntaş — 250113011128", "AIBIBULA XIALIPAER — 230101011031"].map((t) =>
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: t, size: 24 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 },
     children: [new TextRun({ text: "Instructor: [Name]  ·  Submitted: [Date]", size: 22, color: "777777" })] }),
@@ -294,12 +294,12 @@ const s3 = [
 
   h2("3.2 Work breakdown"),
   table(["WP", "Work package", "Main tasks", "Lead"], [
-    ["WP1", "Requirements & scope", "Problem analysis, stakeholders, FRs/NFRs, user stories, business rules", "Member 1"],
-    ["WP2", "Modelling & architecture", "Four UML diagrams, architecture diagram, design patterns", "Member 2"],
-    ["WP3", "Accounts & items", "Register/login, roles, report found item, search and filters, photo upload", "Member 1"],
-    ["WP4", "Claims & business rules", "Data model, ClaimService, ItemService, state machine, BR1–BR8", "Member 2"],
-    ["WP5", "Officer workflows", "Confirm receipt, review claims, record collection, expiry/lapse job", "Member 3"],
-    ["WP6", "Testing & quality", "Unit and integration tests, test-case table, manual system tests", "Member 3"],
+    ["WP1", "Requirements & scope", "Problem analysis, stakeholders, FRs/NFRs, user stories, business rules", "Rojhat İsmet Kayık"],
+    ["WP2", "Modelling & architecture", "Four UML diagrams, architecture diagram, design patterns", "Mehmet Emre Altıntaş"],
+    ["WP3", "Accounts & items", "Register/login, roles, report found item, search and filters, photo upload", "Rojhat İsmet Kayık"],
+    ["WP4", "Claims & business rules", "Data model, ClaimService, ItemService, state machine, BR1–BR8", "Mehmet Emre Altıntaş"],
+    ["WP5", "Officer workflows", "Confirm receipt, review claims, record collection, expiry/lapse job", "AIBIBULA XIALIPAER"],
+    ["WP6", "Testing & quality", "Unit and integration tests, test-case table, manual system tests", "AIBIBULA XIALIPAER"],
     ["WP7", "Report & presentation", "Writing, editing, slides, demo data, rehearsal", "All"],
   ], [1, 3, 6.5, 1.8]),
 
@@ -318,9 +318,9 @@ const s3 = [
 
   h2("3.4 Responsibilities"),
   table(["Member", "Main responsibilities", "Presentation part"], [
-    ["[Member 1]", "WP1, WP3: requirements, planning, accounts, item reporting and search screens. Report editor.", "Problem, requirements, process and plan"],
-    ["[Member 2]", "WP2, WP4: UML models, architecture, data model, services and business rules.", "UML, architecture, design patterns"],
-    ["[Member 3]", "WP5, WP6: officer workflows, maintenance job, test suite, demo data.", "Implementation, live demo, testing"],
+    ["Rojhat İsmet Kayık", "WP1, WP3: requirements, planning, accounts, item reporting and search screens. Report editor.", "Problem, requirements, process and plan"],
+    ["Mehmet Emre Altıntaş", "WP2, WP4: UML models, architecture, data model, services and business rules.", "UML, architecture, design patterns"],
+    ["AIBIBULA XIALIPAER", "WP5, WP6: officer workflows, maintenance job, test suite, demo data.", "Implementation, live demo, testing"],
   ], [2, 6.5, 3.5]),
   gap(),
   p("Every member reviews at least one other member’s code each week, so all three can explain the whole system during questions, as the guidelines require."),
@@ -538,9 +538,9 @@ const s9 = [
   todo("Add one or two lessons in your own words. Examiners can tell generic lessons from real ones."),
   h2("9.3 Individual contributions"),
   table(["Member", "Contribution"], [
-    ["[Member 1]", "[ ]"],
-    ["[Member 2]", "[ ]"],
-    ["[Member 3]", "[ ]"],
+    ["Rojhat İsmet Kayık", "[ ]"],
+    ["Mehmet Emre Altıntaş", "[ ]"],
+    ["AIBIBULA XIALIPAER", "[ ]"],
   ], [3, 9]),
   todo("Each member writes their own row: what they designed, wrote, tested and presented. This must match the git history and what you say in the presentation."),
   h2("9.4 Use of AI tools"),
