@@ -1,0 +1,32 @@
+name: User story / feature
+description: A new feature or change, written as a user story with acceptance criteria
+labels: ["type: feature"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: As a <role>, I want <goal> so that <benefit>.
+      placeholder: As a member who lost something, I want to ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Given / When / Then. Each one should become a test.
+      placeholder: |
+        - Given ..., when ..., then ...
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Related requirements
+      description: FR / NFR / BR numbers from the report, Section 2
+      placeholder: FR6, BR3
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority (MoSCoW)
+      options: [Must, Should, Could]

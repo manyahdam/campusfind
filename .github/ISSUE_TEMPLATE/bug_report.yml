@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as the requirements say
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Log in as officer@campus.edu
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      placeholder: Expected ... but ...
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Violated requirement
+      placeholder: e.g. NFR3, BR1
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [High (data wrong or leaked), Medium (feature broken), Low (cosmetic)]
