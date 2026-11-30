@@ -25,7 +25,8 @@ def create_app(test_config=None):
         RETENTION_DAYS=30,       # BR5
         PICKUP_DAYS=7,           # BR6
         MAX_PENDING_CLAIMS=3,    # BR4
-        CAMPUS_EMAIL_DOMAIN=None,  # e.g. "university.edu.tr"; None = any address
+        CAMPUS_EMAIL_DOMAIN=None,
+        SEARCH_PAGE_SIZE=12,     # items per search page  # e.g. "university.edu.tr"; None = any address
         CSRF_ENABLED=True,
         # The daily job runs on the first request after this many hours.
         # 0 turns it off (then use `flask maintenance` from cron/launchd).

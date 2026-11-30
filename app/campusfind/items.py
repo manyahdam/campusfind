@@ -41,12 +41,19 @@ def index():
 @login_required
 def search():
     args = request.args
-    results = ItemService.search(
+    page = ItemService.search_page(
+        page=args.get("page", 1, type=int),
         q=args.get("q", ""), category=_parse_category(args.get("category")),
         location=args.get("location", ""),
         date_from=_parse_date(args.get("date_from")), date_to=_parse_date(args.get("date_to")),
     )
-    return render_template("items/search.html", items=results, args=args, categories=Category)
+
+    def page_url(n):
+        """Same filters, another page."""
+        return url_for("items.search", **{**args.to_dict(), "page": n})
+
+    return render_template("items/search.html", page=page, items=page.items, args=args,
+                           categories=Category, page_url=page_url)
 
 
 @bp.route("/items/new", methods=["GET", "POST"])

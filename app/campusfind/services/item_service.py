@@ -67,8 +67,8 @@ class ItemService:
         item.available_since = utcnow()
 
     @staticmethod
-    def search(q="", category=None, location="", date_from=None, date_to=None):
-        """FR5: search items that are open for claims, newest first."""
+    def _search_query(q="", category=None, location="", date_from=None, date_to=None):
+        """FR5: items that are open for claims, matching the filters, newest first."""
         query = Item.query.filter(Item.status.in_(PUBLIC_STATUSES))
         if q:
             like = f"%{q.strip()}%"
@@ -81,7 +81,25 @@ class ItemService:
             query = query.filter(Item.date_found >= date_from)
         if date_to:
             query = query.filter(Item.date_found <= date_to)
-        return query.order_by(Item.date_found.desc(), Item.id.desc()).all()
+        return query.order_by(Item.date_found.desc(), Item.id.desc())
+
+    @staticmethod
+    def search(q="", category=None, location="", date_from=None, date_to=None):
+        """All matching items as a list, without paging."""
+        return ItemService._search_query(q, category, location, date_from, date_to).all()
+
+    @staticmethod
+    def search_page(page=1, per_page=None, **filters):
+        """One page of matching items for the search screen.
+
+        Returns a Flask-SQLAlchemy Pagination (items, page, pages, total).
+        A page number past the end is clamped to the last page.
+        """
+        per_page = per_page or current_app.config["SEARCH_PAGE_SIZE"]
+        query = ItemService._search_query(**filters)
+        last = max(1, -(-query.count() // per_page))  # ceiling division
+        page = min(max(1, page or 1), last)
+        return query.paginate(page=page, per_page=per_page, error_out=False)
 
     @staticmethod
     def expire_old_items(now=None):

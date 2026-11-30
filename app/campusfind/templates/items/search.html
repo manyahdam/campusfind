@@ -15,7 +15,7 @@
   <button class="primary">Search</button>
   <a class="button" href="{{ url_for('items.search') }}">Clear</a>
 </form>
-<p class="muted">{{ items|length }} item{{ '' if items|length == 1 else 's' }} found</p>
+<p class="muted">{{ page.total }} item{{ '' if page.total == 1 else 's' }} found{% if page.pages > 1 %} · page {{ page.page }} of {{ page.pages }}{% endif %}</p>
 <div class="grid">
   {% for item in items %}
   <a class="item card" href="{{ url_for('items.detail', item_id=item.id) }}">
@@ -28,4 +28,15 @@
   <p>No items match your search. Try fewer filters, or check again later.</p>
   {% endfor %}
 </div>
+{% if page.pages > 1 %}
+<nav class="pager" aria-label="Search result pages">
+  {% if page.has_prev %}<a class="button" href="{{ page_url(page.prev_num) }}" rel="prev">← Newer</a>{% endif %}
+  {% for n in page.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    {% if n is none %}<span class="muted">…</span>
+    {% elif n == page.page %}<span class="button current" aria-current="page">{{ n }}</span>
+    {% else %}<a class="button" href="{{ page_url(n) }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if page.has_next %}<a class="button" href="{{ page_url(page.next_num) }}" rel="next">Older →</a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}

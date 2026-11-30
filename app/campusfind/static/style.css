@@ -76,3 +76,6 @@ td form { margin: 0; }
 .check input { width: auto; margin: 0; }
 .collect-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .collect-form .check { margin: 0; }
+
+.pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: 20px; }
+.pager .current { background: var(--navy); border-color: var(--navy); color: #fff; cursor: default; }
