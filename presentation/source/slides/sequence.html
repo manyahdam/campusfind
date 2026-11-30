@@ -1,0 +1,15 @@
+<section id="sequence" class="mist">
+<div class="split">
+<img class="diagram" src="/_blob/34be7c63b536373995021bae62950abe" alt="Sequence diagram for an officer approving a claim: Officer, Browser, ClaimRoutes, ClaimService and Database, with two alt fragments" style="width:960px; height:810px">
+<div class="side">
+<p class="eyebrow">UML 4 / 4</p>
+<h2>Sequence: an officer approves a claim</h2>
+<ul class="small">
+<li><b>alt 1:</b> not an officer → HTTP 403 (NFR2)</li>
+<li><b>alt 2:</b> claim already decided → error, nothing changes</li>
+<li><b>Steps 6–9</b> run in one database transaction: approve, reject competitors (BR1), change item status</li>
+</ul>
+</div>
+</div>
+<aside>This follows one request through every layer of the real code: the browser posts, the route checks the role, the service applies the rules, the database saves everything at once. The second alt fragment matters: if two officers approve competing claims at the same moment, the second one gets an error instead of a double approval. Member 3 can show the exact code line later.</aside>
+</section>

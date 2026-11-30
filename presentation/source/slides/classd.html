@@ -1,0 +1,16 @@
+<section id="classd">
+<div class="split">
+<img class="diagram" src="/_blob/515a4ee7e26fa91ccce6f1e0e2d5ed5f" alt="Class diagram with User, Item, Claim, ItemEvent, ClaimService and the ItemStatus, ClaimStatus and Role enumerations, with associations and multiplicities" style="width:1090px; height:774px">
+<div class="side">
+<p class="eyebrow">UML 3 / 4</p>
+<h2>Class diagram</h2>
+<ul class="small">
+<li><b>Composition:</b> a Claim or ItemEvent can’t exist without its Item</li>
+<li><b>Multiplicities</b> encode rules: an item has 0..* claims; an event has 0..1 actor (the system acts too)</li>
+<li><b>Constraints</b> in braces: {≤ today} is BR8, {officers only} is NFR3</li>
+<li>The same names are the database tables and Python classes</li>
+</ul>
+</div>
+</div>
+<aside>Four persistent classes: User, Item, Claim, ItemEvent. Explain one multiplicity you can defend under questioning: ItemEvent’s actor is 0..1 because the daily job changes statuses as “the system”. We changed it from 1 to 0..1 when the code showed us that, which is a nice example of keeping the model consistent with the implementation. ClaimService is not a table; it holds the rules (next slides).</aside>
+</section>

@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFind — Semester Project Presentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+* { margin: 0 }
+html { background: #2b2f33 }
+body > section { width: 1920px; height: 1080px; overflow: hidden; position: relative; margin: 0 auto 40px; zoom: var(--z, 0.5) }
+aside { display: none }
+table { border-collapse: collapse } th, td { padding: .35em .6em; text-align: left; border-bottom: 1px solid #0002 }
+x-icon { display: block }
+x-shape[kind="arrow-right"] { display: block; clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%) }
+.notes { max-width: 960px; margin: 40px auto; color: #dfe6ea; font: 18px/1.5 Inter, Arial, sans-serif }
+.notes h2 { color: #fff; margin-bottom: 16px } .note { margin-bottom: 14px }
+@media print { html { background: none } body > section { zoom: 1; margin: 0; page-break-after: always } .notes { display: none } @page { size: 1920px 1080px; margin: 0 } }
+:root {
+  --navy: #1A3A56;
+  --ink: #1C2B3A;
+  --paper: #F6F8F7;
+  --mist: #E6EEF1;
+  --card: #FDFDFB;
+  --teal: #1F6F8B;
+  --amber: #E8B04B;
+  --muted: #4A5A6A;
+  --line: #D3DCE2;
+  --navy-card: #24506F;
+  --on-dark: #E9F1F5;
+  --on-dark-muted: #BFD3DE;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.05; color: var(--navy); }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.1; color: var(--navy); }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.15; color: var(--navy); }
+p { font-size: 28px; line-height: 1.4; }
+ul, ol { font-size: 28px; line-height: 1.4; padding-left: 40px; }
+li { margin-bottom: 12px; }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--teal); }
+.lead { font-size: 40px; line-height: 1.3; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 24px; }
+.grow { flex: 1; }
+
+/* backgrounds */
+.mist { background: var(--mist); }
+.dark { background: var(--navy); color: var(--on-dark); }
+.dark h1, .dark h2, .dark h3 { color: var(--paper); }
+.dark .eyebrow { color: #8FD3E8; }
+.dark .muted { color: var(--on-dark-muted); }
+.dark .lead { color: var(--on-dark); }
+.statement { background: var(--amber); color: var(--navy); }
+.statement .eyebrow { color: var(--navy); }
+
+/* layout */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cols4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.row { display: flex; gap: 32px; align-items: center; }
+.split { display: flex; gap: 56px; align-items: center; flex: 1; }
+.side { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+
+/* cards */
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.card .card-text { font-size: 28px; line-height: 1.35; color: var(--muted); }
+.card .card-label { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--teal); }
+.dark .card { background: var(--navy-card); border-color: #33627F; }
+.dark .card .card-text { color: var(--on-dark-muted); }
+.dark .card .card-label { color: #8FD3E8; }
+.card.hl { border-color: var(--teal); background: #EAF4F7; }
+.card.compact { padding: 24px 28px; gap: 8px; }
+.card.compact .card-text { font-size: 24px; }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: var(--teal); }
+.dark .num { color: var(--amber); }
+.pill { font-size: 24px; font-weight: 600; padding: 8px 20px; border-radius: 999px; background: var(--mist); color: var(--navy); }
+.pill.teal { background: var(--teal); color: var(--paper); }
+.pill.amber { background: var(--amber); color: var(--navy); }
+
+/* diagrams */
+.diagram { border: 2px solid var(--line); border-radius: 16px; background: #FFFFFF; object-fit: contain; }
+
+/* state chain */
+.state { background: var(--card); border: 3px solid var(--teal); border-radius: 18px; padding: 24px 22px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 600; color: var(--navy); text-align: center; }
+.state.final { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.state.side-state { border-color: var(--muted); border-style: dashed; color: var(--muted); }
+
+/* tables */
+table { font-size: 24px; color: var(--ink); width: 100%; }
+tr.hdr { background: var(--navy); }
+tr.hdr th { color: var(--paper); font-weight: 600; }
+tr.band { background: #EEF3F5; }
+td.pass { color: #1E6B34; }
+td.notrun { color: #8A6100; }
+
+/* motion: staged arrival */
+.rise { animation: rise 600ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.fragment { opacity: 0.15; transition: opacity 300ms ease; }
+.fragment.visible { opacity: 1; }
+
+</style>
+<script>addEventListener('resize', s); addEventListener('load', s); function s(){ document.documentElement.style.setProperty('--z', Math.min(1, (innerWidth - 40) / 1920)) }</script>
+</head><body>
+<section id="cover" class="dark" data-transition="fade">
+<div class="grow"></div>
+<div class="head">
+<p class="eyebrow">SOFTWARE ENGINEERING · SEMESTER PROJECT</p>
+<h1>CampusFind</h1>
+<p class="lead">A campus lost-and-found portal: from “I found a wallet” to “it’s back with its owner”.</p>
+</div>
+<div class="grow"></div>
+<div class="row">
+<p class="pill teal">[Member 1]</p>
+<p class="pill teal">[Member 2]</p>
+<p class="pill teal">[Member 3]</p>
+<p class="muted small">[Course code] · [Date]</p>
+</div>
+<aside>Member 1 opens. Greet the instructor, introduce the three of us by name, and say the one-line pitch: CampusFind replaces scattered logbooks and WhatsApp groups with one searchable register of found items and a rule-based process for returning them to their real owners. Then say how the talk is split: I cover the problem, requirements and plan; [Member 2] covers the UML models and architecture; [Member 3] shows the running application and our testing.</aside>
+</section>
+<section id="agenda">
+<div class="head">
+<p class="eyebrow">TODAY · ABOUT 35 MINUTES</p>
+<h2>Three parts, three speakers</h2>
+</div>
+<div class="cols3 grow">
+<div class="card rise" style="--i:0">
+<p class="card-label">PART 1 · [MEMBER 1]</p>
+<h3>Problem, requirements and plan</h3>
+<p class="card-text">Why campus lost property needs a system, who uses it, the rules it must enforce, and how we organised the work.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="card-label">PART 2 · [MEMBER 2]</p>
+<h3>Models and architecture</h3>
+<p class="card-text">Four UML diagrams, a layered architecture, and the two design patterns that solved real problems.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="card-label">PART 3 · [MEMBER 3]</p>
+<h3>Code, live demo and testing</h3>
+<p class="card-text">The running application end to end, the code behind it, 51 automated tests and what they found.</p>
+</div>
+</div>
+<aside>Quick roadmap so the examiners know when each of us speaks. Each part is about 10 to 12 minutes, and we keep a few minutes for questions at the end.</aside>
+</section>
+<section id="problem" class="mist">
+<div class="head">
+<p class="eyebrow">THE PROBLEM</p>
+<h2>Lost property on campus is handled informally</h2>
+</div>
+<div class="cols4 grow">
+<div class="card rise" style="--i:0">
+<x-icon name="Search" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
+<h3>Nowhere to look</h3>
+<p class="card-text">Items sit at different security desks and faculty offices. No single searchable record.</p>
+</div>
+<div class="card rise" style="--i:1">
+<x-icon name="Warning" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
+<h3>Weak ownership checks</h3>
+<p class="card-text">Items go to whoever describes them “roughly right”. Valuables invite false claims.</p>
+</div>
+<div class="card rise" style="--i:2">
+<x-icon name="Book" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
+<h3>No audit trail</h3>
+<p class="card-text">A paper logbook can’t reliably answer “who collected my laptop, and when?”</p>
+</div>
+<div class="card rise" style="--i:3">
+<x-icon name="Clock" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
+<h3>Cupboards fill up</h3>
+<p class="card-text">Without dates or a retention rule, unclaimed items are never cleared out.</p>
+</div>
+</div>
+<p class="muted small">[Add what you observed: e.g. “We visited the security desk at … and asked N students …”]</p>
+<aside>Describe the situation today: a student finds a wallet and either gives it to the nearest security desk, leaves it with a faculty secretary, or posts it in a class WhatsApp group. Then walk through the four pains. IMPORTANT: replace the placeholder line with what your team actually observed or asked; it makes the requirements credible.</aside>
+</section>
+<section id="idea">
+<div class="head">
+<p class="eyebrow">THE IDEA</p>
+<h2>One register, one controlled hand-back process</h2>
+</div>
+<div class="cols2 grow">
+<div class="card rise" style="--i:0">
+<p class="card-label">O1 · FIND IT FAST</p>
+<p class="card-text">Search by keyword, category, place and date. Results in under 1 second.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="card-label">O2 · RIGHT OWNER ONLY</p>
+<p class="card-text">Every hand-over needs an officer-approved claim that matched a private detail.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="card-label">O3 · FULL HISTORY</p>
+<p class="card-text">Who found it, who claimed it, who approved it, when it was collected.</p>
+</div>
+<div class="card rise" style="--i:3">
+<p class="card-label">O4 · STORAGE UNDER CONTROL</p>
+<p class="card-text">Items unclaimed after 30 days are flagged for donation or disposal.</p>
+</div>
+</div>
+<aside>CampusFind is a web portal. Each objective has a way to check it: O1 is measured as NFR1, O2 is enforced by the claim rules, O3 is the item history, O4 is the 30-day expiry rule. Tip: point out that we wrote measurable objectives so we could test them later, which Member 3 will show.</aside>
+</section>
+<section id="scope">
+<div class="head">
+<p class="eyebrow">SCOPE OF VERSION 1</p>
+<h2>Small, but complete end to end</h2>
+</div>
+<div class="cols2 grow">
+<div class="card hl">
+<h3>In scope</h3>
+<ul>
+<li>Accounts with two roles: Member, Officer</li>
+<li>Report a found item, with a private detail</li>
+<li>Search and filter found items</li>
+<li>Claim → officer review → ID-checked hand-over</li>
+<li>30-day expiry, 7-day pickup deadline</li>
+<li>Member dashboard and item history</li>
+</ul>
+</div>
+<div class="card">
+<h3>Explicitly out</h3>
+<ul>
+<li>E-mail / SMS notifications</li>
+<li>University single sign-on</li>
+<li>AI image matching</li>
+<li>Mobile apps</li>
+<li>Several offices or campuses</li>
+<li>Shipping or payments</li>
+</ul>
+</div>
+</div>
+<aside>Stress that the out-of-scope list was a deliberate decision: the guideline says small but well-engineered beats ambitious but unexplained. Mention the main assumptions: everyone has a campus e-mail, there is one central Lost-and-Found office, and owners can show a campus ID. Constraints: three students, one semester, free tools, and it must run offline on a laptop for the demo.</aside>
+</section>
+<section id="roles" class="mist">
+<div class="head">
+<p class="eyebrow">STAKEHOLDERS AND ROLES</p>
+<h2>Two roles use the system</h2>
+</div>
+<div class="cols2">
+<div class="card">
+<x-icon name="Users" style="color:#1F6F8B; width:64px; height:64px"></x-icon>
+<h3>Member</h3>
+<p class="card-text">Any student or staff member. Reports found items, searches, claims items and follows their claims.</p>
+</div>
+<div class="card">
+<x-icon name="Verified" style="color:#1F6F8B; width:64px; height:64px"></x-icon>
+<h3>Officer</h3>
+<p class="card-text">Lost-and-Found staff. Everything a Member can do, plus confirming hand-ins, deciding claims and recording hand-overs.</p>
+</div>
+</div>
+<div class="card">
+<p class="card-label">OTHER STAKEHOLDERS (NO LOGIN)</p>
+<p class="card-text">Campus Security management (accountability) · University IT (hosting, security) · Course instructor (assesses the process)</p>
+</div>
+<p class="small muted">How we derived the requirements: scenario analysis, short interviews with [N] students and the security desk, and a look at today’s logbook and chat groups.</p>
+<aside>Explain that an Officer is a special kind of Member, which you will see as a generalisation in the use case diagram. Officer accounts can’t self-register: an existing officer creates them. For how the requirements were derived, say honestly what you did; fill in the real number of people.</aside>
+</section>
+<section id="requirements">
+<div class="head">
+<p class="eyebrow">REQUIREMENTS ENGINEERING</p>
+<h2>What the system must do, and how well</h2>
+</div>
+<div class="cols4">
+<div class="card rise" style="--i:0"><p class="num">12</p><p class="card-text">functional requirements, prioritised Must / Should / Could</p></div>
+<div class="card rise" style="--i:1"><p class="num">7</p><p class="card-text">non-functional requirements, each one measurable</p></div>
+<div class="card rise" style="--i:2"><p class="num">9</p><p class="card-text">business rules that the code enforces</p></div>
+<div class="card rise" style="--i:3"><p class="num">6</p><p class="card-text">alternate and exception flows</p></div>
+</div>
+<table>
+<tr class="hdr"><th style="width:14%">NFR</th><th style="width:24%">Quality</th><th>Measurable requirement</th></tr>
+<tr><td>NFR1</td><td>Performance</td><td>Search over 5,000 items in under 1 second</td></tr>
+<tr class="band"><td>NFR2</td><td>Security</td><td>Hashed passwords; every officer page returns 403 to Members</td></tr>
+<tr><td>NFR3</td><td>Privacy</td><td>The private detail never reaches a non-officer</td></tr>
+<tr class="band"><td>NFR6</td><td>Maintainability</td><td>Tests cover at least 70% of the business layer</td></tr>
+</table>
+<aside>We wrote requirements in three layers: functional requirements (what), non-functional (how well, always with a number so they can be tested), and business rules (the policies of the office). Pick two NFRs to explain. Say that “measurable” mattered: Member 3 will show the actual numbers we got. The full lists are in Section 2 of the report.</aside>
+</section>
+<section id="story" class="mist">
+<div class="head">
+<p class="eyebrow">USER STORY US1 · THE CENTRAL FEATURE</p>
+<h2>Claim a found item</h2>
+</div>
+<div class="card hl">
+<p class="lead"><b>As a</b> member who lost something, <b>I want</b> to claim an item I recognise <b>so that</b> I get it back without visiting every security desk.</p>
+</div>
+<div class="cols2 grow">
+<div class="card">
+<p class="card-label">ACCEPTANCE CRITERIA</p>
+<ul>
+<li>Valid claim (≥ 10 characters) → stored as <b>Pending</b>; item shows “Claim pending”</li>
+<li>Second claim on the same item → refused</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-label">ACCEPTANCE CRITERIA</p>
+<ul>
+<li>Claiming an item you reported yourself → refused</li>
+<li>A 4th pending claim → refused until one is decided</li>
+</ul>
+</div>
+</div>
+<aside>Read the story aloud. Then explain that each acceptance criterion is written as Given / When / Then in the report, and each one became an automated test, so “done” has a precise meaning. There is a second story, US2, from the officer’s side: verify the claim and hand the item over.</aside>
+</section>
+<section id="rules">
+<div class="head">
+<p class="eyebrow">BUSINESS RULES</p>
+<h2>The office’s policies, written down</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:9%">ID</th><th>Rule</th></tr>
+<tr><td>BR1</td><td>At most one approved claim per item; approving one auto-rejects the others</td></tr>
+<tr class="band"><td>BR2</td><td>You cannot claim an item you reported yourself</td></tr>
+<tr><td>BR3</td><td>One claim per member per item, even after a rejection</td></tr>
+<tr class="band"><td>BR4</td><td>At most 3 pending claims per member at a time</td></tr>
+<tr><td>BR5</td><td>Items unclaimed for 30 days expire</td></tr>
+<tr class="band"><td>BR6</td><td>An approved claim must be collected within 7 days, or it lapses</td></tr>
+<tr><td>BR7</td><td>Only officers decide claims; the owner shows a campus ID at hand-over</td></tr>
+<tr class="band"><td>BR8</td><td>The date found cannot be in the future</td></tr>
+<tr><td>BR9</td><td>An officer cannot decide their own claim (added during coding)</td></tr>
+</table>
+<aside>These rules are what make the system more than a noticeboard. BR1 and BR4 prevent abuse, BR5 and BR6 keep the storage room under control. Point out BR9: we found it while coding, because officers are also members and could approve their own claims. That is an honest example of requirements changing during development.</aside>
+</section>
+<section id="lifecycle" class="mist">
+<div class="head">
+<p class="eyebrow">ITEM LIFECYCLE</p>
+<h2>Every item moves through six states</h2>
+</div>
+<div class="row" style="gap:16px">
+<p class="state rise" style="--i:0; flex:1">Reported</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:1; flex:1">Available</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:2; flex:1">Claim pending</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:3; flex:1">Awaiting pickup</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state final rise" style="--i:4; flex:1">Collected</p>
+</div>
+<div class="cols3 grow">
+<div class="card">
+<p class="card-label">AVAILABLE → EXPIRED</p>
+<p class="card-text">Unclaimed for 30 days (BR5). Expired is a final state.</p>
+</div>
+<div class="card">
+<p class="card-label">CLAIM PENDING → AVAILABLE</p>
+<p class="card-text">Every claim was rejected, so the item goes back on the shelf.</p>
+</div>
+<div class="card">
+<p class="card-label">AWAITING PICKUP → AVAILABLE</p>
+<p class="card-text">The owner didn’t come within 7 days (BR6).</p>
+</div>
+</div>
+<p class="small muted">Any other change is impossible: the code only allows these 7 transitions.</p>
+<aside>Walk through the happy path left to right: a member reports it, the officer confirms it’s physically in the office, someone claims it, the officer approves, and it’s handed over. Then the three side exits at the bottom. This lifecycle drives most of the business rules, and Member 2 will show how it’s implemented as a state machine.</aside>
+</section>
+<section id="process">
+<div class="head">
+<p class="eyebrow">PROCESS CHOICE</p>
+<h2>Incremental delivery in short iterations</h2>
+</div>
+<p class="lead">Requirements and models up front, then three increments of about two weeks. Each one ends in a working, demonstrable version.</p>
+<div class="cols3 grow">
+<div class="card rise" style="--i:0">
+<h3>The demo is graded</h3>
+<p class="card-text">Every increment works, so running out of time still leaves something to show. Waterfall only delivers at the end.</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>Models must match code</h3>
+<p class="card-text">A small up-front design keeps the UML stable; each increment is checked against it. Pure Scrum would let it drift.</p>
+</div>
+<div class="card rise" style="--i:2">
+<h3>Scrum is too heavy</h3>
+<p class="card-text">No product owner, no daily stand-ups around other courses. We kept the useful parts: goals, a task board, review.</p>
+</div>
+</div>
+<aside>The guidelines ask us to justify the process for our project, not define it. So focus on the three reasons. Increment 1: accounts, reporting, search. Increment 2: claims and officer review. Increment 3: hand-over, the 7-day lapse, officer accounts and more tests.</aside>
+</section>
+<section id="timeline" class="mist">
+<div class="head">
+<p class="eyebrow">PLAN AND MILESTONES</p>
+<h2>From registration to presentation</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:14%">Weeks</th><th style="width:22%">Iteration</th><th>Content</th><th style="width:22%">Milestone</th></tr>
+<tr><td>1–4</td><td>Set-up</td><td>Team, topic, registration</td><td>M0 Registered</td></tr>
+<tr class="band"><td>5–6</td><td>Iteration 0</td><td>Requirements, UML draft, repository</td><td>M1 Baseline</td></tr>
+<tr><td>7–8</td><td>Increment 1</td><td>Accounts, reporting, search</td><td>M2 First demo</td></tr>
+<tr class="band"><td>9–10</td><td>Increment 2</td><td>Claims and officer review</td><td>M3 Core workflow</td></tr>
+<tr><td>11–12</td><td>Increment 3</td><td>Hand-over, lapse, tests</td><td>M4 Feature freeze</td></tr>
+<tr class="band"><td>13–14</td><td>Finish</td><td>Report, rehearsal, presentation</td><td>M5–M6</td></tr>
+</table>
+<p class="small muted">[Planned vs actual: say honestly what slipped or moved, and why.]</p>
+<aside>Mention who led which work package: [Member 1] requirements, accounts and items; [Member 2] models, architecture and the claim rules; [Member 3] officer workflows and testing. Then compare the plan with what actually happened. Examiners value an honest comparison more than a perfect one. Adjust the week numbers to your real calendar.</aside>
+</section>
+<section id="risks">
+<div class="head">
+<p class="eyebrow">RISK MANAGEMENT</p>
+<h2>Five risks we planned for</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:31%">Risk</th><th style="width:13%">Impact</th><th>Mitigation</th></tr>
+<tr><td>A member is unavailable</td><td>High</td><td>Clear lead per work package; weekly review means a second person knows each part</td></tr>
+<tr class="band"><td>Scope creep</td><td>Medium</td><td>Out-of-scope list and Must/Should/Could priorities; freeze features at M4</td></tr>
+<tr><td>New to Flask</td><td>Medium</td><td>Small skeleton app in Iteration 0; standard, documented patterns only</td></tr>
+<tr class="band"><td>Private detail leaks (product)</td><td>High</td><td>Officer-only templates and an automated test on every page a Member can open</td></tr>
+<tr><td>Live demo fails</td><td>High</td><td>Runs offline on SQLite; seed script for demo data; backup video and test run</td></tr>
+</table>
+<aside>Four project risks and one product risk. For each: why it matters and what we did about it. If any of them actually happened during the semester, say so; that’s a strong point. Then hand over: “[Member 2] will now show how we modelled the system.”</aside>
+</section>
+<section id="part2" class="dark" data-transition="fade">
+<div class="grow"></div>
+<p class="eyebrow">PART 2 · [MEMBER 2]</p>
+<h1>Models and architecture</h1>
+<p class="lead">Four UML diagrams that all tell the same story, and a design that keeps the rules in one place.</p>
+<div class="grow"></div>
+<aside>Member 2 takes over. One sentence of bridge: “The requirements you just saw are now turned into models. Every use case and rule from Part 1 appears in these diagrams under the same name.”</aside>
+</section>
+<section id="usecase">
+<div class="split">
+<img class="diagram" src="../uml/1_use_case.png" alt="Use case diagram: Member, Officer and System clock actors around the CampusFind system boundary, with use cases such as Report found item, Search items, Claim item, Review claim and Record collection" style="width:1080px; height:772px">
+<div class="side">
+<p class="eyebrow">UML 1 / 4</p>
+<h2>Use case diagram</h2>
+<ul class="small">
+<li><b>3 actors:</b> Member, Officer (a kind of Member) and a System clock</li>
+<li><b>«include»:</b> reviewing a claim always checks the private detail; hand-over always checks the ID</li>
+<li><b>«extend»:</b> a claim starts from a search, but not every search ends in a claim</li>
+</ul>
+</div>
+</div>
+<aside>Explain the system boundary first, then the three actors. The System clock is a timer actor: nobody clicks “expire item”, time does. The generalisation arrow at the bottom says an Officer can do everything a Member can. Then point to the include and extend relationships and why they are there: the checks can never be skipped.</aside>
+</section>
+<section id="activity" class="mist">
+<div class="split">
+<img class="diagram" src="../uml/2_activity_claim.png" alt="Activity diagram with three swimlanes (Member, CampusFind system, Officer) for claiming and collecting an item, with four decision points" style="width:706px; height:824px">
+<div class="side">
+<p class="eyebrow">UML 2 / 4</p>
+<h2>Activity diagram: claim and collect</h2>
+<p class="muted">Swimlanes show who does each step. Every decision is an exception flow from the requirements:</p>
+<table>
+<tr class="hdr"><th style="width:58%">Decision</th><th>If “no”</th></tr>
+<tr><td>Rules BR2–BR4 satisfied?</td><td>Error, nothing stored</td></tr>
+<tr class="band"><td>Details match?</td><td>Rejected with reason</td></tr>
+<tr><td>Comes within 7 days?</td><td>Approval lapses</td></tr>
+<tr class="band"><td>Valid campus ID?</td><td>Refused, wait</td></tr>
+</table>
+</div>
+</div>
+<aside>Follow the main path with your finger: search, submit, the system checks the rules, the officer compares the claim with the private detail, approves, and the item is handed over. Then the four “no” branches; each one is an exception flow from Part 1, so the model and requirements are consistent. Also mention that approving one claim auto-rejects the others (BR1).</aside>
+</section>
+<section id="classd">
+<div class="split">
+<img class="diagram" src="../uml/3_class.png" alt="Class diagram with User, Item, Claim, ItemEvent, ClaimService and the ItemStatus, ClaimStatus and Role enumerations, with associations and multiplicities" style="width:1090px; height:774px">
+<div class="side">
+<p class="eyebrow">UML 3 / 4</p>
+<h2>Class diagram</h2>
+<ul class="small">
+<li><b>Composition:</b> a Claim or ItemEvent can’t exist without its Item</li>
+<li><b>Multiplicities</b> encode rules: an item has 0..* claims; an event has 0..1 actor (the system acts too)</li>
+<li><b>Constraints</b> in braces: {≤ today} is BR8, {officers only} is NFR3</li>
+<li>The same names are the database tables and Python classes</li>
+</ul>
+</div>
+</div>
+<aside>Four persistent classes: User, Item, Claim, ItemEvent. Explain one multiplicity you can defend under questioning: ItemEvent’s actor is 0..1 because the daily job changes statuses as “the system”. We changed it from 1 to 0..1 when the code showed us that, which is a nice example of keeping the model consistent with the implementation. ClaimService is not a table; it holds the rules (next slides).</aside>
+</section>
+<section id="sequence" class="mist">
+<div class="split">
+<img class="diagram" src="../uml/4_sequence_approve.png" alt="Sequence diagram for an officer approving a claim: Officer, Browser, ClaimRoutes, ClaimService and Database, with two alt fragments" style="width:960px; height:810px">
+<div class="side">
+<p class="eyebrow">UML 4 / 4</p>
+<h2>Sequence: an officer approves a claim</h2>
+<ul class="small">
+<li><b>alt 1:</b> not an officer → HTTP 403 (NFR2)</li>
+<li><b>alt 2:</b> claim already decided → error, nothing changes</li>
+<li><b>Steps 6–9</b> run in one database transaction: approve, reject competitors (BR1), change item status</li>
+</ul>
+</div>
+</div>
+<aside>This follows one request through every layer of the real code: the browser posts, the route checks the role, the service applies the rules, the database saves everything at once. The second alt fragment matters: if two officers approve competing claims at the same moment, the second one gets an error instead of a double approval. Member 3 can show the exact code line later.</aside>
+</section>
+<section id="arch">
+<div class="split">
+<img class="diagram" src="../uml/5_architecture.png" alt="Architecture diagram: two browsers call one Flask application with presentation, business and data access layers, backed by an SQLite database and an uploads folder; a daily maintenance job calls the business layer" style="width:1000px; height:782px">
+<div class="side">
+<p class="eyebrow">ARCHITECTURE</p>
+<h2>A layered monolith</h2>
+<ul class="small">
+<li><b>Fits the team:</b> one codebase, one thing to run</li>
+<li><b>Quality attribute, testability:</b> rules don’t depend on HTTP</li>
+<li><b>Rejected:</b> React + API (two codebases), microservices (no need)</li>
+<li><b>Trade-off:</b> page reloads; SQLite has one writer at a time, which is fine for one office</li>
+</ul>
+</div>
+</div>
+<aside>Three layers, and each one only talks to the one below. Justify it against our project: mostly forms and rules, three people, one semester. Name the quality attributes: maintainability/testability and security (role checks in one place). State the trade-off clearly; examiners look for it. Moving to PostgreSQL later is mostly a configuration change, because data access goes through SQLAlchemy.</aside>
+</section>
+<section id="pattern1" class="mist">
+<div class="head">
+<p class="eyebrow">DESIGN PATTERN 1</p>
+<h2>Service Layer</h2>
+</div>
+<div class="cols3 grow">
+<div class="card">
+<p class="card-label">PROBLEM</p>
+<p class="card-text">Approving a claim changes four things at once. The same rules are needed by web routes, the daily job and the tests. Inside routes they would be duplicated and only testable through HTTP.</p>
+</div>
+<div class="card hl">
+<p class="card-label">SOLUTION</p>
+<p class="card-text">ClaimService and ItemService: one method per use case, one transaction each. Routes only read the form, call the service, and show the result or the error.</p>
+</div>
+<div class="card">
+<p class="card-label">BENEFIT / TRADE-OFF</p>
+<p class="card-text">Each rule exists exactly once and is unit-tested without a browser. The cost: an extra layer even for simple lists, and models risk becoming plain data holders.</p>
+</div>
+</div>
+<p class="small muted">submit_claim · approve · reject · record_collection · lapse_uncollected · expire_old_items</p>
+<aside>The guidelines say: apply a pattern only where it solves a real problem, and avoid pattern lists. So start from the problem, the approve example, not the pattern name. Then solution, benefit, trade-off. Mention that this is why Member 3 can test all nine business rules without starting the web server.</aside>
+</section>
+<section id="pattern2">
+<div class="head">
+<p class="eyebrow">DESIGN PATTERN 2</p>
+<h2>State, as a transition table</h2>
+</div>
+<div class="cols2 grow">
+<div class="stack">
+<div class="card compact">
+<p class="card-label">PROBLEM</p>
+<p class="card-text">Six states, only seven legal moves. Scattered “if status == …” checks could let an item jump from Available straight to Collected (NFR5).</p>
+</div>
+<div class="card compact hl">
+<p class="card-label">SOLUTION</p>
+<p class="card-text">One table of allowed transitions. The only way to change a status is Item.change_status(), which checks the table and writes the history row.</p>
+</div>
+<div class="card compact">
+<p class="card-label">TRADE-OFF</p>
+<p class="card-text">Lighter than one class per state, because our states differ only in allowed moves. If states ever need different behaviour, we’d need full State classes.</p>
+</div>
+</div>
+<table>
+<tr class="hdr"><th style="width:44%">From</th><th>Allowed next</th></tr>
+<tr><td>Reported</td><td>Available</td></tr>
+<tr class="band"><td>Available</td><td>Claim pending, Expired</td></tr>
+<tr><td>Claim pending</td><td>Awaiting pickup, Available</td></tr>
+<tr class="band"><td>Awaiting pickup</td><td>Collected, Available</td></tr>
+<tr><td>Collected, Expired</td><td>(final)</td></tr>
+</table>
+</div>
+<aside>This is the lifecycle Member 1 showed, now as code. It’s in models.py as ALLOWED_TRANSITIONS. The benefit: illegal status changes are impossible by construction, and the history (FR11) can’t be forgotten. A test tries all 36 combinations and checks that only these 7 succeed. Then hand over: “[Member 3] will now show it running.”</aside>
+</section>
+<section id="part3" class="dark" data-transition="fade">
+<div class="grow"></div>
+<p class="eyebrow">PART 3 · [MEMBER 3]</p>
+<h1>Code, live demo and testing</h1>
+<p class="lead">The models from Part 2, running: one complete workflow, the code behind it, and the evidence that it works.</p>
+<div class="grow"></div>
+<aside>Member 3 takes over. Bridge sentence: “Everything you just saw in the diagrams exists in the code under the same names. Let me show it.”</aside>
+</section>
+<section id="stack">
+<div class="head">
+<p class="eyebrow">IMPLEMENTATION</p>
+<h2>Where each layer lives in the code</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:20%">Layer</th><th style="width:40%">Files</th><th>Highlights</th></tr>
+<tr><td>Presentation</td><td>auth.py · items.py · claims.py · officer.py · 13 templates</td><td>@officer_required, form token, input checks</td></tr>
+<tr class="band"><td>Business</td><td>services/claim_service.py · item_service.py · user_service.py</td><td>All nine business rules, one transaction per use case</td></tr>
+<tr><td>Data access</td><td>models.py</td><td>User, Item, Claim, ItemEvent, transition table</td></tr>
+<tr class="band"><td>Tools</td><td>cli.py</td><td>flask seed (demo data), flask maintenance (daily job)</td></tr>
+</table>
+<div class="row">
+<p class="pill">Python 3 · Flask 3</p>
+<p class="pill">SQLAlchemy 2</p>
+<p class="pill">SQLite</p>
+<p class="pill">Jinja2</p>
+<p class="pill">pytest</p>
+<p class="pill">Git + GitHub</p>
+</div>
+<p class="small muted">About 940 lines of Python, 13 templates, 530 lines of tests. One commit per increment.</p>
+<aside>Open the project in the editor now and show the folder structure: it mirrors the three layers. Show one short piece of real code: ClaimService.approve in services/claim_service.py, especially the conditional update that prevents double approval, and ALLOWED_TRANSITIONS in models.py. Explain why Flask (small, explicit, we knew Python) and SQLite (runs offline for the demo). Describe how the team worked with Git.</aside>
+</section>
+<section id="status" class="mist">
+<div class="head">
+<p class="eyebrow">IMPLEMENTATION STATUS</p>
+<h2>All 12 functional requirements work</h2>
+</div>
+<div class="cols3 grow">
+<div class="card hl">
+<p class="card-label">COMPLETED</p>
+<ul class="small">
+<li>Accounts and two roles (FR1)</li>
+<li>Report, confirm, search (FR2–FR5)</li>
+<li>Claim, review, hand-over (FR6–FR8)</li>
+<li>Dashboard, expiry, history (FR9–FR11)</li>
+<li>Officer accounts (FR12)</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-label">PARTIAL / NOT YET</p>
+<ul class="small">
+<li>Daily job runs by command or button; no server scheduling yet</li>
+<li>Officers can’t be deactivated</li>
+<li>Usability test with 3 users (NFR4) not done yet</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-label">OUT OF SCOPE</p>
+<ul class="small">
+<li>E-mail notifications</li>
+<li>Single sign-on</li>
+<li>Image matching</li>
+<li>Mobile app</li>
+</ul>
+</div>
+</div>
+<aside>The guidelines ask us to clearly separate completed, partial and not-implemented. Be precise and honest here; it costs nothing and builds trust before the demo.</aside>
+</section>
+<section id="demo" class="statement">
+<div class="head">
+<p class="eyebrow">LIVE DEMO · ABOUT 5 MINUTES</p>
+<h2>A wallet goes back to its owner</h2>
+</div>
+<div class="cols2 grow">
+<ol>
+<li><b>Mehmet</b> reports a found wallet with a private detail</li>
+<li><b>Officer</b> confirms it is in the office</li>
+<li><b>Ayşe</b> searches, finds it, and claims it</li>
+<li><b>Mehmet</b> claims it too, then tries again: refused (BR3)</li>
+</ol>
+<ol start="5">
+<li><b>Officer</b> compares both claims with the private detail and approves Ayşe’s</li>
+<li>Mehmet’s claim is rejected automatically (BR1)</li>
+<li>Hand-over without the ID tick: refused (BR7). With it: Collected</li>
+<li>Item history shows every step</li>
+</ol>
+</div>
+<p class="small">officer@campus.edu / officer123 · ayse@campus.edu, mehmet@campus.edu / student123</p>
+<aside>Before the presentation: delete instance/campusfind.db, run “flask --app campusfind seed”, start the server, and log in as the three users in three browser windows (normal, private, another browser). During the demo, narrate which diagram each step belongs to: steps 3 to 7 are exactly the activity diagram. If something fails, stay calm, show the test run instead (python -m pytest -q), and explain what failed.</aside>
+</section>
+<section id="testing">
+<div class="head">
+<p class="eyebrow">TESTING</p>
+<h2>Three levels, measured results</h2>
+</div>
+<div class="cols3">
+<div class="card rise" style="--i:0"><p class="num">51</p><p class="card-text">automated tests, all passing</p></div>
+<div class="card rise" style="--i:1"><p class="num">88%</p><p class="card-text">code coverage; 88–96% in the services (NFR6 target: 70%)</p></div>
+<div class="card rise" style="--i:2"><p class="num">0.14 s</p><p class="card-text">to search 5,000 items, including inserting them (NFR1 target: 1 s)</p></div>
+</div>
+<div class="cols3 grow">
+<div class="card compact">
+<p class="card-label">UNIT</p>
+<p class="card-text">Services and state machine called directly. Every business rule, with both sides of each boundary.</p>
+</div>
+<div class="card compact">
+<p class="card-label">INTEGRATION</p>
+<p class="card-text">Real HTTP requests through all layers: 403 for members, no private detail on any member page.</p>
+</div>
+<div class="card compact">
+<p class="card-label">SYSTEM</p>
+<p class="card-text">The running server with demo data, walking through US1 and US2 as Member and Officer.</p>
+</div>
+</div>
+<aside>Explain why these three levels fit a layered app: rules are tested where they live (unit), security and privacy can only be tested through real requests (integration), and the acceptance criteria are checked on the running system. Run “python -m pytest -q” live if time allows; 51 dots in about 4 seconds is convincing.</aside>
+</section>
+<section id="testcases" class="mist">
+<div class="head">
+<p class="eyebrow">TEST CASES · 8 OF 18 IN THE REPORT</p>
+<h2>Normal, invalid and boundary cases</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:16%">ID / level</th><th style="width:42%">Condition</th><th style="width:30%">Expected</th><th>Status</th></tr>
+<tr><td>T02 / unit</td><td>Date found is tomorrow (BR8)</td><td>Rejected, nothing stored</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T03 / unit</td><td>All 36 status changes tried</td><td>Only the 7 legal ones work</td><td class="pass">Pass</td></tr>
+<tr><td>T06 / unit</td><td>3rd pending claim, then a 4th (BR4)</td><td>3rd accepted, 4th refused</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T07 / unit</td><td>Two claims, one approved (BR1)</td><td>Other one auto-rejected</td><td class="pass">Pass</td></tr>
+<tr><td>T11 / unit</td><td>Approved 7 d + 1 min vs 6 d 23 h ago (BR6)</td><td>First lapses, second kept</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T13 / integr.</td><td>Member calls officer URLs</td><td>HTTP 403 every time</td><td class="pass">Pass</td></tr>
+<tr><td>T14 / integr.</td><td>Member opens every page of an item</td><td>Private detail never shown</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T18 / accept.</td><td>3 first-time users report an item (NFR4)</td><td>Each under 3 minutes</td><td class="notrun">Not run</td></tr>
+</table>
+<aside>Pick two to explain in detail. T11 is a good one: we test just over and just under the 7-day limit, because off-by-one errors live at boundaries. Be upfront about T18: we haven’t run the usability test yet. [If you ran it before the presentation, update this row with the real result.]</aside>
+</section>
+<section id="defects">
+<div class="head">
+<p class="eyebrow">WHAT TESTING AND CODING TAUGHT US</p>
+<h2>Two problems found, both fixed</h2>
+</div>
+<div class="cols2">
+<div class="card">
+<p class="card-label">D1 · DEFECT FOUND BY A TEST</p>
+<h3>Officer reports crashed</h3>
+<p class="card-text">A new item has no status until it is saved, so making it Available at once broke the state machine. A privacy test caught it. Fix: set the status on creation.</p>
+</div>
+<div class="card">
+<p class="card-label">D2 · DESIGN GAP FOUND WHILE CODING</p>
+<h3>Officers could approve their own claims</h3>
+<p class="card-text">Officers are also Members, so nothing stopped self-approval. We added BR9 (separation of duties), a test for it, and updated the report.</p>
+</div>
+</div>
+<div class="card compact">
+<p class="card-label">KNOWN LIMITATIONS</p>
+<p class="card-text">No browser UI tests · search has no paging · daily job must be scheduled outside the app · no password reset</p>
+</div>
+<aside>The guidelines ask us to report defects honestly. D1 shows why automated tests matter. D2 shows the requirements and the code influencing each other, and that we kept the documents in sync. Limitations: name them before someone asks.</aside>
+</section>
+<section id="quality" class="mist">
+<div class="head">
+<p class="eyebrow">QUALITY AND FUTURE CHANGE</p>
+<h2>Built to stay correct when it changes</h2>
+</div>
+<div class="cols2">
+<div class="card">
+<p class="card-label">SECURITY AND PRIVACY</p>
+<p class="card-text">Role check in one decorator, private detail only in officer pages, hashed passwords, anti-forgery tokens. Tests T13 and T14 run on every change.</p>
+</div>
+<div class="card">
+<p class="card-label">MAINTAINABILITY</p>
+<p class="card-text">Each rule lives once, in a service; the lifecycle is one table; 30 days, 7 days and 3 claims are settings. 51 tests show exactly what a change breaks.</p>
+</div>
+</div>
+<div class="card hl grow">
+<p class="card-label">FUTURE CHANGE · E-MAIL NOTIFICATIONS</p>
+<p class="card-text"><b>Requirements:</b> notify on decision, remind 2 days before the pickup deadline. <b>Components:</b> a new NotificationService called from ClaimService. <b>Data:</b> a Notification table to avoid duplicates. <b>Tests:</b> a fake sender; never e-mail the private detail.</p>
+</div>
+<aside>Two quality attributes, each with how the design AND the tests address it. Then the future change: because the rules are already in the services, e-mail touches about three methods plus one new service; routes and templates barely change. That’s the payoff of the Service Layer. Mention the main technical debt: time-based rules depend on an external scheduler.</aside>
+</section>
+<section id="conclusion">
+<div class="head">
+<p class="eyebrow">CONCLUSION</p>
+<h2>What we built and what we learned</h2>
+</div>
+<div class="cols2 grow">
+<div class="card">
+<p class="card-label">ACHIEVED</p>
+<ul class="small">
+<li>A working portal covering all 12 functional requirements</li>
+<li>Requirements, UML, architecture and code use the same names and rules</li>
+<li>51 tests; NFR1 and NFR6 measured and met</li>
+<li>Still open: usability test, server scheduling</li>
+</ul>
+</div>
+<div class="card">
+<p class="card-label">LESSONS</p>
+<ul class="small">
+<li>Numbered business rules turned straight into test cases</li>
+<li>Tests found a bug that clicking around never would</li>
+<li>Models are a starting point: we updated them when the code taught us something</li>
+<li>[Your own lesson, in your own words]</li>
+</ul>
+</div>
+</div>
+<p class="small muted">We used an AI assistant (Claude) for parts of this project; details are disclosed in Section 9.4 of the report.</p>
+<aside>Any member can give this slide; often the first speaker closes. Keep it short. Replace the bracketed lesson with a real one from your team. Make sure the AI disclosure here matches what you wrote in the report, and follow your course’s rules on AI use.</aside>
+</section>
+<section id="questions" class="dark">
+<div class="grow"></div>
+<p class="eyebrow">THANK YOU</p>
+<h1>Questions?</h1>
+<p class="lead">CampusFind: one register, one fair process for getting lost things home.</p>
+<div class="grow"></div>
+<div class="row">
+<p class="pill teal">[Member 1]</p>
+<p class="pill teal">[Member 2]</p>
+<p class="pill teal">[Member 3]</p>
+</div>
+<aside>Every member should be ready for questions on the whole project, not only their part. Likely questions: why a layered monolith and not microservices; why the 0..1 multiplicity; what happens if two officers approve at once; what you would change with more time; how you divided the work.</aside>
+</section>
+
+<div class="notes"><h2>Speaker notes</h2><div class="note"><b>Slide 1</b> — Member 1 opens. Greet the instructor, introduce the three of us by name, and say the one-line pitch: CampusFind replaces scattered logbooks and WhatsApp groups with one searchable register of found items and a rule-based process for returning them to their real owners. Then say how the talk is split: I cover the problem, requirements and plan; [Member 2] covers the UML models and architecture; [Member 3] shows the running application and our testing.</div><div class="note"><b>Slide 2</b> — Quick roadmap so the examiners know when each of us speaks. Each part is about 10 to 12 minutes, and we keep a few minutes for questions at the end.</div><div class="note"><b>Slide 3</b> — Describe the situation today: a student finds a wallet and either gives it to the nearest security desk, leaves it with a faculty secretary, or posts it in a class WhatsApp group. Then walk through the four pains. IMPORTANT: replace the placeholder line with what your team actually observed or asked; it makes the requirements credible.</div><div class="note"><b>Slide 4</b> — CampusFind is a web portal. Each objective has a way to check it: O1 is measured as NFR1, O2 is enforced by the claim rules, O3 is the item history, O4 is the 30-day expiry rule. Tip: point out that we wrote measurable objectives so we could test them later, which Member 3 will show.</div><div class="note"><b>Slide 5</b> — Stress that the out-of-scope list was a deliberate decision: the guideline says small but well-engineered beats ambitious but unexplained. Mention the main assumptions: everyone has a campus e-mail, there is one central Lost-and-Found office, and owners can show a campus ID. Constraints: three students, one semester, free tools, and it must run offline on a laptop for the demo.</div><div class="note"><b>Slide 6</b> — Explain that an Officer is a special kind of Member, which you will see as a generalisation in the use case diagram. Officer accounts can’t self-register: an existing officer creates them. For how the requirements were derived, say honestly what you did; fill in the real number of people.</div><div class="note"><b>Slide 7</b> — We wrote requirements in three layers: functional requirements (what), non-functional (how well, always with a number so they can be tested), and business rules (the policies of the office). Pick two NFRs to explain. Say that “measurable” mattered: Member 3 will show the actual numbers we got. The full lists are in Section 2 of the report.</div><div class="note"><b>Slide 8</b> — Read the story aloud. Then explain that each acceptance criterion is written as Given / When / Then in the report, and each one became an automated test, so “done” has a precise meaning. There is a second story, US2, from the officer’s side: verify the claim and hand the item over.</div><div class="note"><b>Slide 9</b> — These rules are what make the system more than a noticeboard. BR1 and BR4 prevent abuse, BR5 and BR6 keep the storage room under control. Point out BR9: we found it while coding, because officers are also members and could approve their own claims. That is an honest example of requirements changing during development.</div><div class="note"><b>Slide 10</b> — Walk through the happy path left to right: a member reports it, the officer confirms it’s physically in the office, someone claims it, the officer approves, and it’s handed over. Then the three side exits at the bottom. This lifecycle drives most of the business rules, and Member 2 will show how it’s implemented as a state machine.</div><div class="note"><b>Slide 11</b> — The guidelines ask us to justify the process for our project, not define it. So focus on the three reasons. Increment 1: accounts, reporting, search. Increment 2: claims and officer review. Increment 3: hand-over, the 7-day lapse, officer accounts and more tests.</div><div class="note"><b>Slide 12</b> — Mention who led which work package: [Member 1] requirements, accounts and items; [Member 2] models, architecture and the claim rules; [Member 3] officer workflows and testing. Then compare the plan with what actually happened. Examiners value an honest comparison more than a perfect one. Adjust the week numbers to your real calendar.</div><div class="note"><b>Slide 13</b> — Four project risks and one product risk. For each: why it matters and what we did about it. If any of them actually happened during the semester, say so; that’s a strong point. Then hand over: “[Member 2] will now show how we modelled the system.”</div><div class="note"><b>Slide 14</b> — Member 2 takes over. One sentence of bridge: “The requirements you just saw are now turned into models. Every use case and rule from Part 1 appears in these diagrams under the same name.”</div><div class="note"><b>Slide 15</b> — Explain the system boundary first, then the three actors. The System clock is a timer actor: nobody clicks “expire item”, time does. The generalisation arrow at the bottom says an Officer can do everything a Member can. Then point to the include and extend relationships and why they are there: the checks can never be skipped.</div><div class="note"><b>Slide 16</b> — Follow the main path with your finger: search, submit, the system checks the rules, the officer compares the claim with the private detail, approves, and the item is handed over. Then the four “no” branches; each one is an exception flow from Part 1, so the model and requirements are consistent. Also mention that approving one claim auto-rejects the others (BR1).</div><div class="note"><b>Slide 17</b> — Four persistent classes: User, Item, Claim, ItemEvent. Explain one multiplicity you can defend under questioning: ItemEvent’s actor is 0..1 because the daily job changes statuses as “the system”. We changed it from 1 to 0..1 when the code showed us that, which is a nice example of keeping the model consistent with the implementation. ClaimService is not a table; it holds the rules (next slides).</div><div class="note"><b>Slide 18</b> — This follows one request through every layer of the real code: the browser posts, the route checks the role, the service applies the rules, the database saves everything at once. The second alt fragment matters: if two officers approve competing claims at the same moment, the second one gets an error instead of a double approval. Member 3 can show the exact code line later.</div><div class="note"><b>Slide 19</b> — Three layers, and each one only talks to the one below. Justify it against our project: mostly forms and rules, three people, one semester. Name the quality attributes: maintainability/testability and security (role checks in one place). State the trade-off clearly; examiners look for it. Moving to PostgreSQL later is mostly a configuration change, because data access goes through SQLAlchemy.</div><div class="note"><b>Slide 20</b> — The guidelines say: apply a pattern only where it solves a real problem, and avoid pattern lists. So start from the problem, the approve example, not the pattern name. Then solution, benefit, trade-off. Mention that this is why Member 3 can test all nine business rules without starting the web server.</div><div class="note"><b>Slide 21</b> — This is the lifecycle Member 1 showed, now as code. It’s in models.py as ALLOWED_TRANSITIONS. The benefit: illegal status changes are impossible by construction, and the history (FR11) can’t be forgotten. A test tries all 36 combinations and checks that only these 7 succeed. Then hand over: “[Member 3] will now show it running.”</div><div class="note"><b>Slide 22</b> — Member 3 takes over. Bridge sentence: “Everything you just saw in the diagrams exists in the code under the same names. Let me show it.”</div><div class="note"><b>Slide 23</b> — Open the project in the editor now and show the folder structure: it mirrors the three layers. Show one short piece of real code: ClaimService.approve in services/claim_service.py, especially the conditional update that prevents double approval, and ALLOWED_TRANSITIONS in models.py. Explain why Flask (small, explicit, we knew Python) and SQLite (runs offline for the demo). Describe how the team worked with Git.</div><div class="note"><b>Slide 24</b> — The guidelines ask us to clearly separate completed, partial and not-implemented. Be precise and honest here; it costs nothing and builds trust before the demo.</div><div class="note"><b>Slide 25</b> — Before the presentation: delete instance/campusfind.db, run “flask --app campusfind seed”, start the server, and log in as the three users in three browser windows (normal, private, another browser). During the demo, narrate which diagram each step belongs to: steps 3 to 7 are exactly the activity diagram. If something fails, stay calm, show the test run instead (python -m pytest -q), and explain what failed.</div><div class="note"><b>Slide 26</b> — Explain why these three levels fit a layered app: rules are tested where they live (unit), security and privacy can only be tested through real requests (integration), and the acceptance criteria are checked on the running system. Run “python -m pytest -q” live if time allows; 51 dots in about 4 seconds is convincing.</div><div class="note"><b>Slide 27</b> — Pick two to explain in detail. T11 is a good one: we test just over and just under the 7-day limit, because off-by-one errors live at boundaries. Be upfront about T18: we haven’t run the usability test yet. [If you ran it before the presentation, update this row with the real result.]</div><div class="note"><b>Slide 28</b> — The guidelines ask us to report defects honestly. D1 shows why automated tests matter. D2 shows the requirements and the code influencing each other, and that we kept the documents in sync. Limitations: name them before someone asks.</div><div class="note"><b>Slide 29</b> — Two quality attributes, each with how the design AND the tests address it. Then the future change: because the rules are already in the services, e-mail touches about three methods plus one new service; routes and templates barely change. That’s the payoff of the Service Layer. Mention the main technical debt: time-based rules depend on an external scheduler.</div><div class="note"><b>Slide 30</b> — Any member can give this slide; often the first speaker closes. Keep it short. Replace the bracketed lesson with a real one from your team. Make sure the AI disclosure here matches what you wrote in the report, and follow your course’s rules on AI use.</div><div class="note"><b>Slide 31</b> — Every member should be ready for questions on the whole project, not only their part. Likely questions: why a layered monolith and not microservices; why the 0..1 multiplicity; what happens if two officers approve at once; what you would change with more time; how you divided the work.</div></div>
+</body></html>

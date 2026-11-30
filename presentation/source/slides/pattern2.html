@@ -1,0 +1,31 @@
+<section id="pattern2">
+<div class="head">
+<p class="eyebrow">DESIGN PATTERN 2</p>
+<h2>State, as a transition table</h2>
+</div>
+<div class="cols2 grow">
+<div class="stack">
+<div class="card compact">
+<p class="card-label">PROBLEM</p>
+<p class="card-text">Six states, only seven legal moves. Scattered “if status == …” checks could let an item jump from Available straight to Collected (NFR5).</p>
+</div>
+<div class="card compact hl">
+<p class="card-label">SOLUTION</p>
+<p class="card-text">One table of allowed transitions. The only way to change a status is Item.change_status(), which checks the table and writes the history row.</p>
+</div>
+<div class="card compact">
+<p class="card-label">TRADE-OFF</p>
+<p class="card-text">Lighter than one class per state, because our states differ only in allowed moves. If states ever need different behaviour, we’d need full State classes.</p>
+</div>
+</div>
+<table>
+<tr class="hdr"><th style="width:44%">From</th><th>Allowed next</th></tr>
+<tr><td>Reported</td><td>Available</td></tr>
+<tr class="band"><td>Available</td><td>Claim pending, Expired</td></tr>
+<tr><td>Claim pending</td><td>Awaiting pickup, Available</td></tr>
+<tr class="band"><td>Awaiting pickup</td><td>Collected, Available</td></tr>
+<tr><td>Collected, Expired</td><td>(final)</td></tr>
+</table>
+</div>
+<aside>This is the lifecycle Member 1 showed, now as code. It’s in models.py as ALLOWED_TRANSITIONS. The benefit: illegal status changes are impossible by construction, and the history (FR11) can’t be forgotten. A test tries all 36 combinations and checks that only these 7 succeed. Then hand over: “[Member 3] will now show it running.”</aside>
+</section>

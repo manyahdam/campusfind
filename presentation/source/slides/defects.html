@@ -1,0 +1,23 @@
+<section id="defects">
+<div class="head">
+<p class="eyebrow">WHAT TESTING AND CODING TAUGHT US</p>
+<h2>Two problems found, both fixed</h2>
+</div>
+<div class="cols2">
+<div class="card">
+<p class="card-label">D1 · DEFECT FOUND BY A TEST</p>
+<h3>Officer reports crashed</h3>
+<p class="card-text">A new item has no status until it is saved, so making it Available at once broke the state machine. A privacy test caught it. Fix: set the status on creation.</p>
+</div>
+<div class="card">
+<p class="card-label">D2 · DESIGN GAP FOUND WHILE CODING</p>
+<h3>Officers could approve their own claims</h3>
+<p class="card-text">Officers are also Members, so nothing stopped self-approval. We added BR9 (separation of duties), a test for it, and updated the report.</p>
+</div>
+</div>
+<div class="card compact">
+<p class="card-label">KNOWN LIMITATIONS</p>
+<p class="card-text">No browser UI tests · search has no paging · daily job must be scheduled outside the app · no password reset</p>
+</div>
+<aside>The guidelines ask us to report defects honestly. D1 shows why automated tests matter. D2 shows the requirements and the code influencing each other, and that we kept the documents in sync. Limitations: name them before someone asks.</aside>
+</section>

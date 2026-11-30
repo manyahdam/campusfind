@@ -1,0 +1,16 @@
+<section id="arch">
+<div class="split">
+<img class="diagram" src="/_blob/2340abc56a375f2e4bbc4b78c9b26812" alt="Architecture diagram: two browsers call one Flask application with presentation, business and data access layers, backed by an SQLite database and an uploads folder; a daily maintenance job calls the business layer" style="width:1000px; height:782px">
+<div class="side">
+<p class="eyebrow">ARCHITECTURE</p>
+<h2>A layered monolith</h2>
+<ul class="small">
+<li><b>Fits the team:</b> one codebase, one thing to run</li>
+<li><b>Quality attribute, testability:</b> rules don’t depend on HTTP</li>
+<li><b>Rejected:</b> React + API (two codebases), microservices (no need)</li>
+<li><b>Trade-off:</b> page reloads; SQLite has one writer at a time, which is fine for one office</li>
+</ul>
+</div>
+</div>
+<aside>Three layers, and each one only talks to the one below. Justify it against our project: mostly forms and rules, three people, one semester. Name the quality attributes: maintainability/testability and security (role checks in one place). State the trade-off clearly; examiners look for it. Moving to PostgreSQL later is mostly a configuration change, because data access goes through SQLAlchemy.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="activity" class="mist">
+<div class="split">
+<img class="diagram" src="/_blob/095bd2ec9b85a214ec614a61e7496d19" alt="Activity diagram with three swimlanes (Member, CampusFind system, Officer) for claiming and collecting an item, with four decision points" style="width:706px; height:824px">
+<div class="side">
+<p class="eyebrow">UML 2 / 4</p>
+<h2>Activity diagram: claim and collect</h2>
+<p class="muted">Swimlanes show who does each step. Every decision is an exception flow from the requirements:</p>
+<table>
+<tr class="hdr"><th style="width:58%">Decision</th><th>If “no”</th></tr>
+<tr><td>Rules BR2–BR4 satisfied?</td><td>Error, nothing stored</td></tr>
+<tr class="band"><td>Details match?</td><td>Rejected with reason</td></tr>
+<tr><td>Comes within 7 days?</td><td>Approval lapses</td></tr>
+<tr class="band"><td>Valid campus ID?</td><td>Refused, wait</td></tr>
+</table>
+</div>
+</div>
+<aside>Follow the main path with your finger: search, submit, the system checks the rules, the officer compares the claim with the private detail, approves, and the item is handed over. Then the four “no” branches; each one is an exception flow from Part 1, so the model and requirements are consistent. Also mention that approving one claim auto-rejects the others (BR1).</aside>
+</section>

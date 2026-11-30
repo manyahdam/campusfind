@@ -1,0 +1,15 @@
+<section id="usecase">
+<div class="split">
+<img class="diagram" src="/_blob/687a15183070e77c430b7b2848d97cf7" alt="Use case diagram: Member, Officer and System clock actors around the CampusFind system boundary, with use cases such as Report found item, Search items, Claim item, Review claim and Record collection" style="width:1080px; height:772px">
+<div class="side">
+<p class="eyebrow">UML 1 / 4</p>
+<h2>Use case diagram</h2>
+<ul class="small">
+<li><b>3 actors:</b> Member, Officer (a kind of Member) and a System clock</li>
+<li><b>«include»:</b> reviewing a claim always checks the private detail; hand-over always checks the ID</li>
+<li><b>«extend»:</b> a claim starts from a search, but not every search ends in a claim</li>
+</ul>
+</div>
+</div>
+<aside>Explain the system boundary first, then the three actors. The System clock is a timer actor: nobody clicks “expire item”, time does. The generalisation arrow at the bottom says an Officer can do everything a Member can. Then point to the include and extend relationships and why they are there: the checks can never be skipped.</aside>
+</section>

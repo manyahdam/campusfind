@@ -1,0 +1,33 @@
+<section id="lifecycle" class="mist">
+<div class="head">
+<p class="eyebrow">ITEM LIFECYCLE</p>
+<h2>Every item moves through six states</h2>
+</div>
+<div class="row" style="gap:16px">
+<p class="state rise" style="--i:0; flex:1">Reported</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:1; flex:1">Available</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:2; flex:1">Claim pending</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state rise" style="--i:3; flex:1">Awaiting pickup</p>
+<x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
+<p class="state final rise" style="--i:4; flex:1">Collected</p>
+</div>
+<div class="cols3 grow">
+<div class="card">
+<p class="card-label">AVAILABLE → EXPIRED</p>
+<p class="card-text">Unclaimed for 30 days (BR5). Expired is a final state.</p>
+</div>
+<div class="card">
+<p class="card-label">CLAIM PENDING → AVAILABLE</p>
+<p class="card-text">Every claim was rejected, so the item goes back on the shelf.</p>
+</div>
+<div class="card">
+<p class="card-label">AWAITING PICKUP → AVAILABLE</p>
+<p class="card-text">The owner didn’t come within 7 days (BR6).</p>
+</div>
+</div>
+<p class="small muted">Any other change is impossible: the code only allows these 7 transitions.</p>
+<aside>Walk through the happy path left to right: a member reports it, the officer confirms it’s physically in the office, someone claims it, the officer approves, and it’s handed over. Then the three side exits at the bottom. This lifecycle drives most of the business rules, and Member 2 will show how it’s implemented as a state machine.</aside>
+</section>

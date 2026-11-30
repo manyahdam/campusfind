@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-25T12:30:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "CampusFind — Semester Project Presentation",
+  "order": ["cover", "agenda", "problem", "idea", "scope", "roles", "requirements", "story", "rules", "lifecycle", "process", "timeline", "risks",
+            "part2", "usecase", "activity", "classd", "sequence", "arch", "pattern1", "pattern2",
+            "part3", "stack", "status", "demo", "testing", "testcases", "defects", "quality", "conclusion", "questions"],
+  "sections": {
+    "s1": {"description": "Member 1: the problem, requirements, process and plan.", "start": "cover"},
+    "s2": {"description": "Member 2: UML models, architecture and the two design patterns.", "start": "part2"},
+    "s3": {"description": "Member 3: implementation, live demo, testing and evaluation.", "start": "part3"},
+    "s4": {"description": "Wrap-up: conclusion and questions.", "start": "conclusion"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

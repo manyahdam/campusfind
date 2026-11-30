@@ -1,0 +1,22 @@
+<section id="pattern1" class="mist">
+<div class="head">
+<p class="eyebrow">DESIGN PATTERN 1</p>
+<h2>Service Layer</h2>
+</div>
+<div class="cols3 grow">
+<div class="card">
+<p class="card-label">PROBLEM</p>
+<p class="card-text">Approving a claim changes four things at once. The same rules are needed by web routes, the daily job and the tests. Inside routes they would be duplicated and only testable through HTTP.</p>
+</div>
+<div class="card hl">
+<p class="card-label">SOLUTION</p>
+<p class="card-text">ClaimService and ItemService: one method per use case, one transaction each. Routes only read the form, call the service, and show the result or the error.</p>
+</div>
+<div class="card">
+<p class="card-label">BENEFIT / TRADE-OFF</p>
+<p class="card-text">Each rule exists exactly once and is unit-tested without a browser. The cost: an extra layer even for simple lists, and models risk becoming plain data holders.</p>
+</div>
+</div>
+<p class="small muted">submit_claim · approve · reject · record_collection · lapse_uncollected · expire_old_items</p>
+<aside>The guidelines say: apply a pattern only where it solves a real problem, and avoid pattern lists. So start from the problem, the approve example, not the pattern name. Then solution, benefit, trade-off. Mention that this is why Member 3 can test all nine business rules without starting the web server.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="testcases" class="mist">
+<div class="head">
+<p class="eyebrow">TEST CASES · 8 OF 18 IN THE REPORT</p>
+<h2>Normal, invalid and boundary cases</h2>
+</div>
+<table>
+<tr class="hdr"><th style="width:16%">ID / level</th><th style="width:42%">Condition</th><th style="width:30%">Expected</th><th>Status</th></tr>
+<tr><td>T02 / unit</td><td>Date found is tomorrow (BR8)</td><td>Rejected, nothing stored</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T03 / unit</td><td>All 36 status changes tried</td><td>Only the 7 legal ones work</td><td class="pass">Pass</td></tr>
+<tr><td>T06 / unit</td><td>3rd pending claim, then a 4th (BR4)</td><td>3rd accepted, 4th refused</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T07 / unit</td><td>Two claims, one approved (BR1)</td><td>Other one auto-rejected</td><td class="pass">Pass</td></tr>
+<tr><td>T11 / unit</td><td>Approved 7 d + 1 min vs 6 d 23 h ago (BR6)</td><td>First lapses, second kept</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T13 / integr.</td><td>Member calls officer URLs</td><td>HTTP 403 every time</td><td class="pass">Pass</td></tr>
+<tr><td>T14 / integr.</td><td>Member opens every page of an item</td><td>Private detail never shown</td><td class="pass">Pass</td></tr>
+<tr class="band"><td>T18 / accept.</td><td>3 first-time users report an item (NFR4)</td><td>Each under 3 minutes</td><td class="notrun">Not run</td></tr>
+</table>
+<aside>Pick two to explain in detail. T11 is a good one: we test just over and just under the 7-day limit, because off-by-one errors live at boundaries. Be upfront about T18: we haven’t run the usability test yet. [If you ran it before the presentation, update this row with the real result.]</aside>
+</section>
