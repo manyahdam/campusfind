@@ -42,8 +42,24 @@ To start from an empty database, delete `instance/campusfind.db`.
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q                      # everything
 .venv/bin/python -m pytest -q --cov=campusfind     # with coverage report
+```
+
+Three levels (report Section 7):
+
+| Level | Where | What |
+|---|---|---|
+| Unit | `tests/test_*.py` | services and the state machine, called directly |
+| Integration | `tests/test_web.py` and others using `client` | real HTTP requests through all layers |
+| System (browser) | `tests/e2e/` | Chromium clicks through the demo workflow on a running server, CSRF on |
+
+The browser tests need Playwright once (they are skipped without it):
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install chromium
+.venv/bin/python -m pytest -q tests/e2e            # only the browser tests
 ```
 
 ## Code map (layers from report Section 5)
