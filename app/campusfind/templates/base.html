@@ -14,6 +14,7 @@
       <a href="{{ url_for('items.search') }}">Search</a>
       <a href="{{ url_for('items.report') }}">Report found item</a>
       <a href="{{ url_for('items.dashboard') }}">My dashboard</a>
+      <a href="{{ url_for('auth.change_password') }}">Change password</a>
       {% if g.user.is_officer %}<a class="officer-link" href="{{ url_for('officer.dashboard') }}">Officer desk</a>{% endif %}
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
         <input type="hidden" name="_csrf" value="{{ csrf_token() }}">

@@ -68,6 +68,7 @@ def create_app(test_config=None):
 # database (e.g. the seeded demo one) gets the missing columns here.
 _ADDED_COLUMNS = [
     ("users", "active", "BOOLEAN NOT NULL DEFAULT 1"),
+    ("users", "must_change_password", "BOOLEAN NOT NULL DEFAULT 0"),
 ]
 
 

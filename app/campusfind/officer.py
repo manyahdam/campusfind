@@ -50,6 +50,24 @@ def users():
     return render_template("officer/users.html", officers=officers, form=form)
 
 
+@bp.route("/password-reset", methods=["POST"])
+@officer_required
+def password_reset():
+    """Forgotten password: after checking the campus ID, give a one-time password.
+
+    The page is rendered directly (no redirect + flash), so the temporary
+    password is never stored in the session cookie.
+    """
+    reset = None
+    try:
+        user, temp = UserService.reset_password(g.user, request.form.get("email"))
+        reset = {"name": user.name, "email": user.email, "password": temp}
+    except BusinessRuleError as e:
+        flash(str(e), "error")
+    officers = User.query.filter_by(role=Role.OFFICER).order_by(User.name).all()
+    return render_template("officer/users.html", officers=officers, form={}, reset=reset)
+
+
 @bp.route("/users/<int:user_id>/active", methods=["POST"])
 @officer_required
 def set_active(user_id):

@@ -1,8 +1,25 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Officer accounts{% endblock %}
+{% block title %}Accounts<section class="card narrow">
+  <h2>Reset a forgotten password</h2>
+  <p class="muted">For any account. First check the person’s campus ID against the account’s name.</p>
+  <form method="post" action="{{ url_for('officer.password_reset') }}">
+    {{ csrf() }}
+    <label>Account e-mail <input type="email" name="email" required></label>
+    <button>Create temporary password</button>
+  </form>
+</section>
+{% endblock %}
 {% block content %}
-<h1>Officer accounts</h1>
+<h1>Accounts</h1>
+{% if reset %}
+<section class="card officer-box" role="status">
+  <h2>Temporary password for {{ reset.name }}</h2>
+  <p>Tell <b>{{ reset.email }}</b> this password in person. It works once: they must choose a new password right after logging in.</p>
+  <p class="temp-password">{{ reset.password }}</p>
+  <p class="muted">It is shown only now and is not stored anywhere readable.</p>
+</section>
+{% endif %}
 <section class="card">
   <h2>Current officers</h2>
   <p class="muted">A deactivated officer can no longer log in. Their past decisions stay in the item history.</p>
@@ -29,6 +46,15 @@
     <label>Initial password <small>(at least 8 characters; give it to the new officer in person)</small>
       <input type="password" name="password" minlength="8" required></label>
     <button class="primary">Create officer</button>
+  </form>
+</section>
+<section class="card narrow">
+  <h2>Reset a forgotten password</h2>
+  <p class="muted">For any account. First check the person’s campus ID against the account’s name.</p>
+  <form method="post" action="{{ url_for('officer.password_reset') }}">
+    {{ csrf() }}
+    <label>Account e-mail <input type="email" name="email" required></label>
+    <button>Create temporary password</button>
   </form>
 </section>
 {% endblock %}

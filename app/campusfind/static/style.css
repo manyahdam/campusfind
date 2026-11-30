@@ -79,3 +79,4 @@ td form { margin: 0; }
 
 .pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-top: 20px; }
 .pager .current { background: var(--navy); border-color: var(--navy); color: #fff; cursor: default; }
+.temp-password { font: 600 1.6rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; color: var(--navy); }

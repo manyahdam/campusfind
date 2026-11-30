@@ -21,6 +21,18 @@ def load_user():
         g.user = None
 
 
+# Pages a user with a temporary password may still open.
+_TEMP_PASSWORD_ALLOWED = {"auth.change_password", "auth.logout", "static"}
+
+
+@bp.before_app_request
+def force_password_change():
+    """After an office reset, the temporary password only opens the change-password page."""
+    if g.user is not None and g.user.must_change_password and request.endpoint not in _TEMP_PASSWORD_ALLOWED:
+        flash("You are using a temporary password. Please choose a new one.", "info")
+        return redirect(url_for("auth.change_password"))
+
+
 def login_required(view):
     @functools.wraps(view)
     def wrapped(*args, **kwargs):
@@ -84,3 +96,18 @@ def logout():
     session.clear()
     flash("You have been logged out.", "info")
     return redirect(url_for("auth.login"))
+
+
+@bp.route("/account/password", methods=["GET", "POST"])
+@login_required
+def change_password():
+    if request.method == "POST":
+        f = request.form
+        try:
+            UserService.change_password(g.user, f.get("current"), f.get("new"), f.get("confirm"))
+        except BusinessRuleError as e:
+            flash(str(e), "error")
+            return render_template("auth/change_password.html"), 400
+        flash("Your password has been changed.", "success")
+        return redirect(url_for("items.search"))
+    return render_template("auth/change_password.html")

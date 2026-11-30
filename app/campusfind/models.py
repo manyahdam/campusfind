@@ -72,6 +72,7 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.Enum(Role), nullable=False, default=Role.MEMBER)
     active = db.Column(db.Boolean, nullable=False, default=True)  # False = cannot log in
+    must_change_password = db.Column(db.Boolean, nullable=False, default=False)  # after an office reset
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)  # salted hash (NFR2)
