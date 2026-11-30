@@ -15,6 +15,10 @@ bp = Blueprint("auth", __name__)
 def load_user():
     uid = session.get("user_id")
     g.user = db.session.get(User, uid) if uid else None
+    if g.user is not None and not g.user.active:
+        # Deactivated while logged in: end the session at the next click.
+        session.clear()
+        g.user = None
 
 
 def login_required(view):
@@ -57,7 +61,11 @@ def register():
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        user = UserService.authenticate(request.form.get("email"), request.form.get("password"))
+        try:
+            user = UserService.authenticate(request.form.get("email"), request.form.get("password"))
+        except BusinessRuleError as e:
+            flash(str(e), "error")
+            return render_template("auth/login.html", form=request.form), 403
         if user is None:
             flash("Wrong e-mail address or password.", "error")
             return render_template("auth/login.html", form=request.form), 401

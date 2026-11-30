@@ -37,7 +37,33 @@ class UserService:
 
     @staticmethod
     def authenticate(email, password):
+        """Returns the user, or None for a wrong e-mail/password.
+
+        A deactivated account raises BusinessRuleError, but only after the
+        password was right, so the message never reveals which accounts exist.
+        """
         user = User.query.filter_by(email=(email or "").strip().lower()).first()
         if user and user.check_password(password or ""):
+            if not user.active:
+                raise BusinessRuleError("This account has been deactivated. Please contact the Lost-and-Found office.")
             return user
         return None
+
+    @staticmethod
+    def set_officer_active(acting, target, active):
+        """FR12: an officer deactivates or reactivates another officer's account.
+
+        Deactivated accounts keep their history (who approved what) but cannot
+        log in. An officer cannot deactivate themselves, so at least one active
+        officer always remains.
+        """
+        if not acting.is_officer:
+            raise BusinessRuleError("Only officers can manage officer accounts.")
+        if not target.is_officer:
+            raise BusinessRuleError("Only officer accounts can be deactivated here.")
+        if target.id == acting.id:
+            raise BusinessRuleError("You cannot deactivate your own account.")
+        if target.active == active:
+            raise BusinessRuleError(f"{target.name}'s account is already {'active' if active else 'deactivated'}.")
+        target.active = active
+        db.session.commit()

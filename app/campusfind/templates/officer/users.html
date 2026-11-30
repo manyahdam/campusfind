@@ -5,7 +5,20 @@
 <h1>Officer accounts</h1>
 <section class="card">
   <h2>Current officers</h2>
-  <ul>{% for o in officers %}<li>{{ o.name }} — {{ o.email }}{% if o.id == g.user.id %} <span class="muted">(you)</span>{% endif %}</li>{% endfor %}</ul>
+  <p class="muted">A deactivated officer can no longer log in. Their past decisions stay in the item history.</p>
+  <table>
+    <tr><th>Name</th><th>E-mail</th><th>Status</th><th></th></tr>
+    {% for o in officers %}
+    <tr><td>{{ o.name }}{% if o.id == g.user.id %} <span class="muted">(you)</span>{% endif %}</td>
+        <td>{{ o.email }}</td>
+        <td>{% if o.active %}<span class="badge s-available">Active</span>{% else %}<span class="badge s-expired">Deactivated</span>{% endif %}</td>
+        <td>{% if o.id != g.user.id %}
+          <form method="post" action="{{ url_for('officer.set_active', user_id=o.id) }}">{{ csrf() }}
+            {% if o.active %}<input type="hidden" name="active" value="0"><button class="danger small">Deactivate</button>
+            {% else %}<input type="hidden" name="active" value="1"><button class="small">Reactivate</button>{% endif %}
+          </form>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
 </section>
 <section class="card narrow">
   <h2>Create an officer account</h2>

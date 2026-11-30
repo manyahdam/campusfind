@@ -50,6 +50,20 @@ def users():
     return render_template("officer/users.html", officers=officers, form=form)
 
 
+@bp.route("/users/<int:user_id>/active", methods=["POST"])
+@officer_required
+def set_active(user_id):
+    """FR12: deactivate or reactivate an officer account."""
+    target = db.get_or_404(User, user_id)
+    active = request.form.get("active") == "1"
+    try:
+        UserService.set_officer_active(g.user, target, active)
+        flash(f"{target.name}'s account is now {'active' if active else 'deactivated'}.", "success")
+    except BusinessRuleError as e:
+        flash(str(e), "error")
+    return redirect(url_for("officer.users"))
+
+
 @bp.route("/items/<int:item_id>/confirm", methods=["POST"])
 @officer_required
 def confirm(item_id):

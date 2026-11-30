@@ -58,8 +58,27 @@ def create_app(test_config=None):
     with app.app_context():
         from . import models  # noqa: F401  (registers tables)
         db.create_all()
+        _upgrade_schema()
 
     return app
+
+
+# Columns added after the first release: (table, column, SQL type and default).
+# create_all() makes new tables but never changes existing ones, so an older
+# database (e.g. the seeded demo one) gets the missing columns here.
+_ADDED_COLUMNS = [
+    ("users", "active", "BOOLEAN NOT NULL DEFAULT 1"),
+]
+
+
+def _upgrade_schema():
+    from sqlalchemy import inspect, text
+    inspector = inspect(db.engine)
+    for table, column, ddl in _ADDED_COLUMNS:
+        existing = {c["name"] for c in inspector.get_columns(table)}
+        if column not in existing:
+            db.session.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}"))
+    db.session.commit()
 
 
 def _setup_maintenance(app):
