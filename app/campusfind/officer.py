@@ -5,8 +5,8 @@ from . import db
 from .auth import officer_required
 from .models import Claim, ClaimStatus, Item, ItemStatus, Role, User
 from .services import BusinessRuleError
-from .services.claim_service import ClaimService
 from .services.item_service import ItemService
+from .services.maintenance import MaintenanceService
 from .services.user_service import UserService
 
 bp = Blueprint("officer", __name__, url_prefix="/officer")
@@ -20,15 +20,15 @@ def dashboard():
     pending_claims = Claim.query.filter_by(status=ClaimStatus.PENDING).count()
     pickups = Claim.query.filter(Claim.status == ClaimStatus.APPROVED, Claim.collected_at.is_(None)).count()
     return render_template("officer/dashboard.html", to_confirm=to_confirm, expired=expired,
-                           pending_claims=pending_claims, pickups=pickups)
+                           pending_claims=pending_claims, pickups=pickups,
+                           last_job=MaintenanceService.last_run())
 
 
 @bp.route("/maintenance", methods=["POST"])
 @officer_required
 def maintenance():
     """Same as the daily `flask maintenance` job; handy for the demo."""
-    lapsed = ClaimService.lapse_uncollected()
-    expired = ItemService.expire_old_items()
+    lapsed, expired = MaintenanceService.run()
     flash(f"Maintenance done: {lapsed} approval(s) lapsed, {expired} item(s) expired.", "info")
     return redirect(url_for("officer.dashboard"))
 

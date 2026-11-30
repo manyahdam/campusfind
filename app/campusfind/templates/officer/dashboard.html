@@ -1,14 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Officer desk<section class="card">
-  <h2>Administration</h2>
-  <p><a class="button" href="{{ url_for('officer.users') }}">Officer accounts</a></p>
-  <form method="post" action="{{ url_for('officer.maintenance') }}">{{ csrf() }}
-    <button>Run daily maintenance now</button>
-    <span class="muted">Lapses approvals older than {{ config.PICKUP_DAYS }} days and expires items unclaimed for {{ config.RETENTION_DAYS }} days. Normally runs automatically once a day.</span>
-  </form>
-</section>
-{% endblock %}
+{% block title %}Officer desk{% endblock %}
 {% block content %}
 <h1>Officer desk</h1>
 <section class="card">
@@ -42,5 +34,14 @@
   {% if expired %}
   <ul>{% for item in expired %}<li><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a> — found {{ item.date_found.strftime('%d %b %Y') }}</li>{% endfor %}</ul>
   {% else %}<p>None.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Administration</h2>
+  <p><a class="button" href="{{ url_for('officer.users') }}">Officer accounts</a></p>
+  <form method="post" action="{{ url_for('officer.maintenance') }}">{{ csrf() }}
+    <button>Run daily maintenance now</button>
+    <span class="muted">Lapses approvals older than {{ config.PICKUP_DAYS }} days and expires items unclaimed for {{ config.RETENTION_DAYS }} days. Runs automatically once a day.</span>
+  </form>
+  <p class="muted">Last run: {% if last_job and last_job.last_run_at %}{{ last_job.last_run_at.strftime('%d %b %Y, %H:%M') }} UTC ({{ last_job.last_result }}){% else %}never{% endif %}</p>
 </section>
 {% endblock %}

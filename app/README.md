@@ -23,8 +23,19 @@ Demo accounts (created by `seed`):
 | Member  | ayse@campus.edu      | student123  |
 | Member  | mehmet@campus.edu    | student123  |
 
-Daily job for the time-based rules (lapse BR6, expiry BR5): `.venv/bin/flask --app campusfind maintenance`
-(Officers can also trigger it from the Officer desk, which is handy during a demo.)
+### Daily job (time-based rules BR5, BR6)
+
+The app runs it **by itself**: the first request after 24 hours lapses uncollected
+approvals and expires unclaimed items. The Officer desk shows when it last ran, and
+has a button to run it now (handy in the demo).
+
+On a real server with little traffic, also schedule the command, e.g. with cron:
+
+```
+0 3 * * *  cd /path/to/app && .venv/bin/flask --app campusfind maintenance
+```
+
+Set `FLASK_MAINTENANCE_INTERVAL_HOURS=0` to turn the automatic run off.
 
 To start from an empty database, delete `instance/campusfind.db`.
 

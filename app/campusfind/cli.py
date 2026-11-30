@@ -1,7 +1,7 @@
 """Command-line tools:  flask --app campusfind <command>
 
   seed         create demo accounts and items (for the presentation)
-  maintenance  apply the time-based rules; run once a day (the «timer» actor)
+  maintenance  apply the time-based rules now (the app also runs them by itself once a day)
 """
 from datetime import date, timedelta
 
@@ -9,8 +9,8 @@ import click
 
 from . import db
 from .models import Category, Role, User
-from .services.claim_service import ClaimService
 from .services.item_service import ItemService
+from .services.maintenance import MaintenanceService
 from .services.user_service import UserService
 
 
@@ -18,8 +18,7 @@ def register(app):
     @app.cli.command("maintenance")
     def maintenance():
         """Lapse uncollected approvals (BR6), then expire unclaimed items (BR5)."""
-        lapsed = ClaimService.lapse_uncollected()
-        expired = ItemService.expire_old_items()
+        lapsed, expired = MaintenanceService.run()
         click.echo(f"Lapsed {lapsed} approval(s). Expired {expired} item(s).")
 
     @app.cli.command("seed")

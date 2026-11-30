@@ -13,6 +13,7 @@ def app(tmp_path):
         "UPLOAD_FOLDER": str(tmp_path / "uploads"),
         "CSRF_ENABLED": False,
         "SECRET_KEY": "test",
+        "MAINTENANCE_INTERVAL_HOURS": 0,  # tests run the job explicitly
     })
     with app.app_context():
         yield app

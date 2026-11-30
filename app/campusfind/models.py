@@ -162,3 +162,12 @@ class ItemEvent(db.Model):
     item = db.relationship("Item", back_populates="events")
     actor_id = db.Column(db.Integer, db.ForeignKey("users.id"))  # None = system job
     actor = db.relationship("User")
+
+
+class JobRun(db.Model):
+    """When a background job last ran (used by the automatic daily maintenance)."""
+    __tablename__ = "job_runs"
+
+    name = db.Column(db.String(40), primary_key=True)
+    last_run_at = db.Column(db.DateTime)
+    last_result = db.Column(db.String(255))

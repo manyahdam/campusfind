@@ -27,6 +27,9 @@ def create_app(test_config=None):
         MAX_PENDING_CLAIMS=3,    # BR4
         CAMPUS_EMAIL_DOMAIN=None,  # e.g. "university.edu.tr"; None = any address
         CSRF_ENABLED=True,
+        # The daily job runs on the first request after this many hours.
+        # 0 turns it off (then use `flask maintenance` from cron/launchd).
+        MAINTENANCE_INTERVAL_HOURS=24,
     )
     # Values like FLASK_SECRET_KEY in the environment override the defaults.
     app.config.from_prefixed_env()
@@ -47,6 +50,7 @@ def create_app(test_config=None):
 
     _setup_csrf(app)
     _setup_errors(app)
+    _setup_maintenance(app)
     from datetime import timedelta
     app.jinja_env.globals["timedelta"] = timedelta
 
@@ -55,6 +59,17 @@ def create_app(test_config=None):
         db.create_all()
 
     return app
+
+
+def _setup_maintenance(app):
+    """Run the daily job lazily, so the time-based rules hold even when nobody
+    schedules `flask maintenance` (report Section 8, technical debt)."""
+    from .services.maintenance import MaintenanceService
+
+    @app.before_request
+    def maintenance_if_due():
+        if request.endpoint != "static":
+            MaintenanceService.run_if_due()
 
 
 def _setup_errors(app):
