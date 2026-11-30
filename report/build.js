@@ -293,15 +293,15 @@ const s3 = [
   ]),
 
   h2("3.2 Work breakdown"),
-  table(["WP", "Work package", "Main tasks", "Lead"], [
-    ["WP1", "Requirements & scope", "Problem analysis, stakeholders, FRs/NFRs, user stories, business rules", "Rojhat İsmet Kayık"],
-    ["WP2", "Modelling & architecture", "Four UML diagrams, architecture diagram, design patterns", "Mehmet Emre Altıntaş"],
-    ["WP3", "Accounts & items", "Register/login, roles, report found item, search and filters, photo upload", "Rojhat İsmet Kayık"],
-    ["WP4", "Claims & business rules", "Data model, ClaimService, ItemService, state machine, BR1–BR8", "Mehmet Emre Altıntaş"],
-    ["WP5", "Officer workflows", "Confirm receipt, review claims, record collection, expiry/lapse job", "AIBIBULA XIALIPAER"],
-    ["WP6", "Testing & quality", "Unit and integration tests, test-case table, manual system tests", "AIBIBULA XIALIPAER"],
-    ["WP7", "Report & presentation", "Writing, editing, slides, demo data, rehearsal", "All"],
-  ], [1, 3, 6.5, 1.8]),
+  table(["WP", "Work package", "Main tasks", "Lead", "Support"], [
+    ["WP1", "Requirements & scope", "Problem analysis, stakeholders, FRs/NFRs, user stories, business rules", "Rojhat İsmet Kayık", "Mehmet Emre Altıntaş"],
+    ["WP2", "Architecture & design", "Architecture, data model, design patterns, UML diagrams", "Rojhat İsmet Kayık", "AIBIBULA XIALIPAER"],
+    ["WP3", "Implementation", "Accounts, items, claims and officer workflows; services, state machine, automated tests and CI", "Rojhat İsmet Kayık", "—"],
+    ["WP4", "Requirements validation", "Stakeholder interviews, acceptance checks against the user stories, usability test (T18)", "Mehmet Emre Altıntaş", "AIBIBULA XIALIPAER"],
+    ["WP5", "System testing & evaluation", "Manual system test run, test-case table, defect log, quality evaluation", "AIBIBULA XIALIPAER", "Rojhat İsmet Kayık"],
+    ["WP6", "Report & presentation", "Report editing and consistency, slides, demo script and rehearsal", "Mehmet Emre Altıntaş", "AIBIBULA XIALIPAER"],
+  ], [1, 2.6, 5.4, 1.9, 1.9]),
+  gap(),
 
   h2("3.3 Timeline and milestones"),
   table(["Weeks", "Iteration", "Content", "Milestone"], [
@@ -318,9 +318,9 @@ const s3 = [
 
   h2("3.4 Responsibilities"),
   table(["Member", "Main responsibilities", "Presentation part"], [
-    ["Rojhat İsmet Kayık", "WP1, WP3: requirements, planning, accounts, item reporting and search screens. Report editor.", "Problem, requirements, process and plan"],
-    ["Mehmet Emre Altıntaş", "WP2, WP4: UML models, architecture, data model, services and business rules.", "UML, architecture, design patterns"],
-    ["AIBIBULA XIALIPAER", "WP5, WP6: officer workflows, maintenance job, test suite, demo data.", "Implementation, live demo, testing"],
+    ["Rojhat İsmet Kayık", "WP1–WP3: requirements, architecture and design patterns, implementation of all features, automated test suite and CI.", "Implementation, live demo, testing"],
+    ["Mehmet Emre Altıntaş", "WP4, WP6: interviews and requirements validation, usability test, report editing and consistency.", "Problem, requirements, process and plan"],
+    ["AIBIBULA XIALIPAER", "WP5, WP6: system test run, test-case table and defect log, quality evaluation, slides and demo script.", "UML, architecture, design patterns"],
   ], [2, 6.5, 3.5]),
   gap(),
   p("Every member reviews at least one other member’s code each week, so all three can explain the whole system during questions, as the guidelines require."),
@@ -538,7 +538,7 @@ const s9 = [
   todo("Add one or two lessons in your own words. Examiners can tell generic lessons from real ones."),
   h2("9.3 Individual contributions"),
   table(["Member", "Contribution"], [
-    ["Rojhat İsmet Kayık", "[ ]"],
+    ["Rojhat İsmet Kayık", "Requirements and scope (WP1); architecture, data model and both design patterns (WP2); implementation of all three increments and the improvements (WP3); automated unit, integration and browser tests; GitHub repository and CI. Presents Part 3: implementation, live demo and testing."],
     ["Mehmet Emre Altıntaş", "[ ]"],
     ["AIBIBULA XIALIPAER", "[ ]"],
   ], [3, 9]),

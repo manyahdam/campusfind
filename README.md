@@ -71,8 +71,8 @@ docs/           screenshots
 
 | Member | Main responsibility |
 |---|---|
-| Rojhat İsmet Kayık (250113011124) | Requirements, accounts and items |
-| Mehmet Emre Altıntaş (250113011128) | UML models, architecture, claim rules |
-| AIBIBULA XIALIPAER (230101011031) | Officer workflows and testing |
+| Rojhat İsmet Kayık (250113011124) | Requirements, architecture, implementation, automated tests and CI |
+| Mehmet Emre Altıntaş (250113011128) | Requirements validation, usability testing, report |
+| AIBIBULA XIALIPAER (230101011031) | System testing and evaluation, slides and demo script |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
