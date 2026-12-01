@@ -1,23 +1,28 @@
 <section id="defects">
 <div class="head">
 <p class="eyebrow">WHAT TESTING AND CODING TAUGHT US</p>
-<h2>Two problems found, both fixed</h2>
+<h2>Three problems found, all fixed</h2>
 </div>
-<div class="cols2">
-<div class="card">
-<p class="card-label">D1 · DEFECT FOUND BY A TEST</p>
+<div class="cols3">
+<div class="card compact">
+<p class="card-label">D1 · FOUND BY A TEST</p>
 <h3>Officer reports crashed</h3>
-<p class="card-text">A new item has no status until it is saved, so making it Available at once broke the state machine. A privacy test caught it. Fix: set the status on creation.</p>
+<p class="card-text">A new item has no status until it is saved, so the state machine failed. Fix: set the status on creation.</p>
 </div>
-<div class="card">
-<p class="card-label">D2 · DESIGN GAP FOUND WHILE CODING</p>
-<h3>Officers could approve their own claims</h3>
-<p class="card-text">Officers are also Members, so nothing stopped self-approval. We added BR9 (separation of duties), a test for it, and updated the report.</p>
+<div class="card compact">
+<p class="card-label">D2 · DESIGN GAP</p>
+<h3>Officers approved own claims</h3>
+<p class="card-text">Officers are also Members. We added BR9 (separation of duties), a test, and updated the report.</p>
+</div>
+<div class="card compact">
+<p class="card-label">D3 · FOUND WHILE IMPROVING</p>
+<h3>Admin buttons invisible</h3>
+<p class="card-text">A template block put the maintenance button inside the page title. Fixed, with a regression test.</p>
 </div>
 </div>
 <div class="card compact">
 <p class="card-label">KNOWN LIMITATIONS</p>
-<p class="card-text">No browser UI tests · search has no paging · daily job must be scheduled outside the app · no password reset</p>
+<p class="card-text">Usability test not run yet · SQLite allows one writer at a time · no e-mail notifications (out of scope)</p>
 </div>
-<aside>The guidelines ask us to report defects honestly. D1 shows why automated tests matter. D2 shows the requirements and the code influencing each other, and that we kept the documents in sync. Limitations: name them before someone asks.</aside>
+<aside>The guidelines ask us to report defects honestly. D1 shows why automated tests matter. D2 shows the requirements and the code influencing each other, and that we kept the documents in sync. D3 shows why a test is added for every bug: it cannot come back unnoticed. Limitations: name them before someone asks.</aside>
 </section>
