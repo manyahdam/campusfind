@@ -107,10 +107,6 @@ td.pass { color: #1E6B34; }
 td.notrun { color: #8A6100; }
 
 /* motion: staged arrival */
-.rise { animation: rise 600ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.fragment { opacity: 0.15; transition: opacity 300ms ease; }
-.fragment.visible { opacity: 1; }
 
 </style>
 <script>addEventListener('resize', s); addEventListener('load', s); function s(){ document.documentElement.style.setProperty('--z', Math.min(1, (innerWidth - 40) / 1920)) }</script>
@@ -137,17 +133,17 @@ td.notrun { color: #8A6100; }
 <h2>Three parts, three speakers</h2>
 </div>
 <div class="cols3 grow">
-<div class="card rise" style="--i:0">
+<div class="card" style="--i:0">
 <p class="card-label">PART 1 · MEHMET EMRE ALTINTAŞ</p>
 <h3>Problem, requirements and plan</h3>
 <p class="card-text">Why campus lost property needs a system, who uses it, the rules it must enforce, and how we organised the work.</p>
 </div>
-<div class="card rise" style="--i:1">
+<div class="card" style="--i:1">
 <p class="card-label">PART 2 · AIBIBULA XIALIPAER</p>
 <h3>Models and architecture</h3>
 <p class="card-text">Four UML diagrams, a layered architecture, and the two design patterns that solved real problems.</p>
 </div>
-<div class="card rise" style="--i:2">
+<div class="card" style="--i:2">
 <p class="card-label">PART 3 · ROJHAT İSMET KAYIK</p>
 <h3>Code, live demo and testing</h3>
 <p class="card-text">The running application end to end, the code behind it, 88 automated tests and what they found.</p>
@@ -161,22 +157,22 @@ td.notrun { color: #8A6100; }
 <h2>Lost property on campus is handled informally</h2>
 </div>
 <div class="cols4 grow">
-<div class="card rise" style="--i:0">
+<div class="card" style="--i:0">
 <x-icon name="Search" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
 <h3>Nowhere to look</h3>
 <p class="card-text">Items sit at different security desks and faculty offices. No single searchable record.</p>
 </div>
-<div class="card rise" style="--i:1">
+<div class="card" style="--i:1">
 <x-icon name="Warning" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
 <h3>Weak ownership checks</h3>
 <p class="card-text">Items go to whoever describes them “roughly right”. Valuables invite false claims.</p>
 </div>
-<div class="card rise" style="--i:2">
+<div class="card" style="--i:2">
 <x-icon name="Book" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
 <h3>No audit trail</h3>
 <p class="card-text">A paper logbook can’t reliably answer “who collected my laptop, and when?”</p>
 </div>
-<div class="card rise" style="--i:3">
+<div class="card" style="--i:3">
 <x-icon name="Clock" style="color:#1F6F8B; width:56px; height:56px"></x-icon>
 <h3>Cupboards fill up</h3>
 <p class="card-text">Without dates or a retention rule, unclaimed items are never cleared out.</p>
@@ -191,19 +187,19 @@ td.notrun { color: #8A6100; }
 <h2>One register, one controlled hand-back process</h2>
 </div>
 <div class="cols2 grow">
-<div class="card rise" style="--i:0">
+<div class="card" style="--i:0">
 <p class="card-label">O1 · FIND IT FAST</p>
 <p class="card-text">Search by keyword, category, place and date. Results in under 1 second.</p>
 </div>
-<div class="card rise" style="--i:1">
+<div class="card" style="--i:1">
 <p class="card-label">O2 · RIGHT OWNER ONLY</p>
 <p class="card-text">Every hand-over needs an officer-approved claim that matched a private detail.</p>
 </div>
-<div class="card rise" style="--i:2">
+<div class="card" style="--i:2">
 <p class="card-label">O3 · FULL HISTORY</p>
 <p class="card-text">Who found it, who claimed it, who approved it, when it was collected.</p>
 </div>
-<div class="card rise" style="--i:3">
+<div class="card" style="--i:3">
 <p class="card-label">O4 · STORAGE UNDER CONTROL</p>
 <p class="card-text">Items unclaimed after 30 days are flagged for donation or disposal.</p>
 </div>
@@ -271,10 +267,10 @@ td.notrun { color: #8A6100; }
 <h2>What the system must do, and how well</h2>
 </div>
 <div class="cols4">
-<div class="card rise" style="--i:0"><p class="num">12</p><p class="card-text">functional requirements, prioritised Must / Should / Could</p></div>
-<div class="card rise" style="--i:1"><p class="num">7</p><p class="card-text">non-functional requirements, each one measurable</p></div>
-<div class="card rise" style="--i:2"><p class="num">9</p><p class="card-text">business rules that the code enforces</p></div>
-<div class="card rise" style="--i:3"><p class="num">6</p><p class="card-text">alternate and exception flows</p></div>
+<div class="card" style="--i:0"><p class="num">12</p><p class="card-text">functional requirements, prioritised Must / Should / Could</p></div>
+<div class="card" style="--i:1"><p class="num">7</p><p class="card-text">non-functional requirements, each one measurable</p></div>
+<div class="card" style="--i:2"><p class="num">9</p><p class="card-text">business rules that the code enforces</p></div>
+<div class="card" style="--i:3"><p class="num">6</p><p class="card-text">alternate and exception flows</p></div>
 </div>
 <table>
 <tr class="hdr"><th style="width:14%">NFR</th><th style="width:24%">Quality</th><th>Measurable requirement</th></tr>
@@ -336,15 +332,15 @@ td.notrun { color: #8A6100; }
 <h2>Every item moves through six states</h2>
 </div>
 <div class="row" style="gap:16px">
-<p class="state rise" style="--i:0; flex:1">Reported</p>
+<p class="state" style="--i:0; flex:1">Reported</p>
 <x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
-<p class="state rise" style="--i:1; flex:1">Available</p>
+<p class="state" style="--i:1; flex:1">Available</p>
 <x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
-<p class="state rise" style="--i:2; flex:1">Claim pending</p>
+<p class="state" style="--i:2; flex:1">Claim pending</p>
 <x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
-<p class="state rise" style="--i:3; flex:1">Awaiting pickup</p>
+<p class="state" style="--i:3; flex:1">Awaiting pickup</p>
 <x-shape kind="arrow-right" style="background:#1F6F8B; width:56px; height:28px; flex:none"></x-shape>
-<p class="state final rise" style="--i:4; flex:1">Collected</p>
+<p class="state final" style="--i:4; flex:1">Collected</p>
 </div>
 <div class="cols3 grow">
 <div class="card">
@@ -370,15 +366,15 @@ td.notrun { color: #8A6100; }
 </div>
 <p class="lead">Requirements and models up front, then three increments of about two weeks. Each one ends in a working, demonstrable version.</p>
 <div class="cols3 grow">
-<div class="card rise" style="--i:0">
+<div class="card" style="--i:0">
 <h3>The demo is graded</h3>
 <p class="card-text">Every increment works, so running out of time still leaves something to show. Waterfall only delivers at the end.</p>
 </div>
-<div class="card rise" style="--i:1">
+<div class="card" style="--i:1">
 <h3>Models must match code</h3>
 <p class="card-text">A small up-front design keeps the UML stable; each increment is checked against it. Pure Scrum would let it drift.</p>
 </div>
-<div class="card rise" style="--i:2">
+<div class="card" style="--i:2">
 <h3>Scrum is too heavy</h3>
 <p class="card-text">No product owner, no daily stand-ups around other courses. We kept the useful parts: goals, a task board, review.</p>
 </div>
@@ -653,9 +649,9 @@ td.notrun { color: #8A6100; }
 <h2>Three levels, measured results</h2>
 </div>
 <div class="cols3">
-<div class="card rise" style="--i:0"><p class="num">88</p><p class="card-text">automated tests, all passing</p></div>
-<div class="card rise" style="--i:1"><p class="num">91%</p><p class="card-text">code coverage; 91–100% in the services (NFR6 target: 70%)</p></div>
-<div class="card rise" style="--i:2"><p class="num">0.14 s</p><p class="card-text">to search 5,000 items, including inserting them (NFR1 target: 1 s)</p></div>
+<div class="card" style="--i:0"><p class="num">88</p><p class="card-text">automated tests, all passing</p></div>
+<div class="card" style="--i:1"><p class="num">91%</p><p class="card-text">code coverage; 91–100% in the services (NFR6 target: 70%)</p></div>
+<div class="card" style="--i:2"><p class="num">0.14 s</p><p class="card-text">to search 5,000 items, including inserting them (NFR1 target: 1 s)</p></div>
 </div>
 <div class="cols3 grow">
 <div class="card compact">
