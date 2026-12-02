@@ -61,11 +61,11 @@ const titlePage = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 },
     children: [new TextRun({ text: "Software Engineering — Semester Team Project Report", size: 26 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1200 },
-    children: [new TextRun({ text: "[Course code] · [Semester / Year]", size: 24, color: "777777" })] }),
+    children: [new TextRun({ text: "CSE305 · Fall 2026 (3rd semester)", size: 24, color: "777777" })] }),
   ...["Rojhat İsmet Kayık — 250113011124", "Mehmet Emre Altıntaş — 250113011128", "AIBIBULA XIALIPAER — 230101011031"].map((t) =>
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new TextRun({ text: t, size: 24 })] })),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 },
-    children: [new TextRun({ text: "Instructor: [Name]  ·  Submitted: [Date]", size: 22, color: "777777" })] }),
+    children: [new TextRun({ text: "Instructor: Umay Gülfem Elgün Çiftçioğlu  ·  Presentation: 3 December 2026", size: 22, color: "777777" })] }),
 ];
 
 const toc = [
@@ -86,7 +86,7 @@ const s1 = [
     "**There is no audit trail.** When an owner later asks “who collected my laptop?”, a paper logbook rarely answers that reliably.",
     "**Unclaimed items pile up.** Without dates and a retention rule, the storage cupboard fills with items that nobody will collect.",
   ]),
-  todo("Replace or support this description with what you actually observed (e.g., a visit to the security desk, a short survey of classmates). Even 5–10 responses make section 2.2 much stronger."),
+  p("We checked this by talking to 12 people on campus (Section 2.2). The item they mentioned most often was the student ID card, and it is lost mostly in the cafeteria, the dormitories and the classrooms. These are exactly the places where nobody is responsible for keeping found items."),
 
   h2("1.2 Intended users"),
   ...bullets([
@@ -163,10 +163,9 @@ const s2 = [
   p("We combined three techniques:"),
   ...bullets([
     "**Scenario analysis.** We wrote out end-to-end stories such as “Ayşe loses her AirPods in the library” and “Mehmet finds a wallet in the cafeteria”, and listed every step and decision in them.",
-    "**Short interviews and observation.** We spoke with [N] students and with the security desk at [location] about how lost items are handled today.",
+    "**Short interviews.** We talked to 12 people on campus about what they had lost or found, where, and how they tried to get it back. Student ID cards lost in the cafeteria, the dormitories and classrooms were the most common case, so we used them in our scenarios and in the demo data.",
     "**Analysis of existing practice.** We looked at how class WhatsApp groups and the paper logbook are used, and which problems they cause (Section 1.1).",
   ]),
-  todo("Fill in the real number of people interviewed and where. If you did not interview anyone, delete that bullet and say honestly that requirements came from scenario analysis and your own experience."),
 
   h2("2.3 Functional requirements"),
   p("Priorities use MoSCoW: **M** = Must, **S** = Should, **C** = Could."),
@@ -327,14 +326,15 @@ const s3 = [
 
   h2("3.5 Planned versus actual"),
   table(["Milestone", "Planned", "Actual", "Comment"], [
-    ["M1 Requirements baseline", "Week 6", "[ ]", "[ ]"],
+    ["M1 Requirements baseline", "Week 6", "[ ]", "Later than planned: see below"],
     ["M2 First demo", "Week 8", "[ ]", "[ ]"],
     ["M3 Core workflow works", "Week 10", "[ ]", "[ ]"],
     ["M4 Feature freeze", "Week 12", "[ ]", "[ ]"],
     ["M5 Report submitted", "Week 13", "[ ]", "[ ]"],
   ], [3.5, 2, 2, 5]),
   gap(),
-  todo("Fill this in honestly as you go, including what slipped and why (e.g., exams, a feature that was harder than expected, a scope cut). The guidelines ask you to compare the plan with what actually happened, and examiners value an honest comparison more than a perfect one."),
+  p("**What took longer than planned.** Planning took more time than we expected. Finding a real problem worth solving, agreeing on the requirements, and choosing the framework (Flask) and the database (SQLite with SQLAlchemy) each needed several discussions before we could start Iteration 0. To keep the final dates, we kept the increments small and moved extra ideas, such as e-mail notifications, out of scope."),
+  todo("Fill in the actual week for each milestone."),
 
   h2("3.6 Risks"),
   table(["ID", "Risk (type)", "Impact", "Mitigation", "Contingency if it happens"], [
@@ -547,7 +547,9 @@ const s9 = [
     "Tests found a defect (D1) that manual clicking would not have found, coding revealed a missing rule (BR9), and a page nobody tested hid a bug (D3) until we added a test for it. Models are a starting point, not the final truth, and must be updated when the code teaches us something.",
     "Keeping diagrams in the same repository as the code, generated from a script, made it realistic to keep them consistent after changes (for example the 0..1 multiplicity of ItemEvent’s actor).",
   ]),
-  todo("Add one or two lessons in your own words. Examiners can tell generic lessons from real ones."),
+  ...bullets([
+    "Planning took longer than we expected: choosing the problem, the requirements, the framework and the database. Next time we would set a deadline for each of these decisions, because a working first version teaches more than another discussion.",
+  ]),
   h2("9.3 Individual contributions"),
   table(["Member", "Contribution"], [
     ["Rojhat İsmet Kayık", "Requirements and scope (WP1); architecture, data model and both design patterns (WP2); implementation of all three increments and the improvements (WP3); automated unit, integration and browser tests; GitHub repository and CI. Presents Part 3: implementation, live demo and testing."],
@@ -556,8 +558,12 @@ const s9 = [
   ], [3, 9]),
   todo("Each member writes their own row: what they designed, wrote, tested and presented. This must match the git history and what you say in the presentation."),
   h2("9.4 Use of AI tools"),
-  p("In line with the university’s academic-integrity rules, we disclose that we used an AI coding assistant (Anthropic’s Claude, via Claude Code) during this project. It was used to [draft parts of the report text, generate the UML and architecture diagrams from our requirements, write application code and tests, and explain concepts]. We reviewed, ran and tested all generated material, made the design decisions ourselves, and every member can explain the code and models in their own words."),
-  todo("Edit this paragraph so it states precisely and honestly how your team used the AI assistant and what you did yourselves. Check your course’s policy on AI tools; if the instructor has rules about it, follow them and mention them here."),
+  p("In line with the university’s academic-integrity rules, we disclose that we used two AI assistants in this project: Anthropic’s Claude (via Claude Code) and Google’s Gemini."),
+  ...bullets([
+    "**Coding.** We used Claude and Gemini during long coding sessions to write and change application code and tests faster.",
+    "**Report and slides.** We used Claude to help draft, edit and format the report and the slides, and to generate the UML and architecture diagrams from our requirements.",
+  ]),
+  p("We chose the problem, the requirements and the technologies ourselves. We reviewed, ran and tested everything the assistants produced, and every member can explain the code and the models in their own words."),
   h2("9.5 References"),
   ...bullets([
     "Sommerville, I. (2016). Software Engineering (10th ed.). Pearson. Process models, requirements engineering, testing.",

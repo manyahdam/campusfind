@@ -9,7 +9,7 @@
 rule-based process that gets each item back to its real owner, from *“I found a wallet”*
 to *“it’s back with its owner”*.
 
-Software Engineering semester project · [Course code] · [Semester]
+Software Engineering semester project · CSE305 · Fall 2026
 
 ![Officer reviewing claims](docs/screenshots/review-claims.png)
 
