@@ -412,7 +412,7 @@ const s6 = [
   ], [3, 3.2, 6]),
 
   h2("6.2 Implemented modules"),
-  p("The code follows the three layers of Figure 5.1. The whole application is about 1,200 lines of Python, plus 14 HTML templates and about 1,000 lines of tests."),
+  p("The code follows the three layers of Figure 5.1. The whole application is about 1,400 lines of Python, plus 15 HTML templates and about 1,100 lines of tests."),
   table(["Layer", "Module", "Responsibility"], [
     ["Presentation", "auth.py", "Register, log in, log out, change password; @login_required and @officer_required decorators (NFR2)"],
     ["Presentation", "items.py", "Paged search with filters, report a found item with optional photo, item page, member dashboard"],
@@ -470,7 +470,7 @@ const s7 = [
     "**Integration tests (all layers through HTTP).** Flask’s test client sends real requests to the routes, with a fresh temporary database for every test. These tests check what unit tests cannot: access control (NFR2), that the private detail never appears in any page a Member can open (NFR3), and complete flows such as claim → approve → dashboard.",
     "**System / acceptance tests (running application).** Browser tests with Playwright start the real server with a fresh database and drive Chromium through the acceptance criteria of US1 and US2 as three users, with CSRF protection on. They also check the office password reset and that members are refused officer pages. We additionally walked through the workflow by hand before the presentation.",
   ]),
-  p("In total there are **88 automated tests** (84 unit and integration tests and 4 browser tests), and all of them pass. They cover **91%** of the application code and 91–100% of the service layer, which meets NFR6 (at least 70%). Tests run with: python -m pytest --cov=campusfind. GitHub Actions runs the same command on every push."),
+  p("In total there are **96 automated tests** (92 unit and integration tests and 4 browser tests), and all of them pass. They cover **94%** of the application code and 91–100% of the service layer, which meets NFR6 (at least 70%). Tests run with: python -m pytest --cov=campusfind. GitHub Actions runs the same command on every push."),
 
   h2("7.2 Test cases"),
   table(["Test ID / level", "Condition or input", "Expected result", "Actual result", "Status"], [
@@ -496,6 +496,8 @@ const s7 = [
     ["T20 / integration", "Officer deactivates another officer who is logged in", "Their next request goes to the login page; login shows “deactivated”", "As expected", "Pass"],
     ["T21 / integration", "Member logs in with a temporary password from the office", "Every page redirects to “change password” until a new one is set", "As expected", "Pass"],
     ["T22 / system", "Browser: three users run the wallet workflow; hand-over without the ID tick", "Item collected; browser refuses to submit without the tick (BR7)", "As expected", "Pass"],
+    ["T23 / integration", "Member changes the password on the Settings page; wrong current password", "Back on Settings with a success message; with the wrong password, an error and no change", "As expected", "Pass"],
+    ["T24 / unit", "Run “flask seed --reset” on an empty database", "18 items and 7 claims in every status; the two demo members have no claims", "As expected", "Pass"],
   ], [1.9, 3.6, 3.4, 2.1, 1.2]),
   gap(),
   todo("Run T18 with three classmates before the presentation, time them, and record the real result here, even if someone takes longer than 3 minutes."),
@@ -518,7 +520,7 @@ const s8 = [
   h1("8. Quality, Maintenance and Future Evolution"),
   h2("8.1 Two key quality attributes"),
   p("**Security and privacy.** The value of CampusFind depends on returning items only to their real owners (O2), so the private detail must stay secret, and only Officers may decide claims. Design: role checks are in one decorator (@officer_required), the private detail is only rendered in Officer templates, and passwords are hashed. Forms carry an anti-forgery token, and all database access is parameterised. Tests: T13 checks HTTP 403 on every Officer action for Members, and T14 checks that the private detail appears in no page a Member can open. These tests run on every change, so a future template edit cannot leak it without a test failing."),
-  p("**Maintainability (including testability).** The course team, or later students, should be able to change rules safely. Design: every business rule exists once, in a service (Service Layer), and the item lifecycle is one table (State pattern). Rule parameters such as 30 days, 7 days and 3 claims are configuration values. Tests: 88 automated tests with 91% coverage, including both sides of every numeric boundary, so changing a rule shows exactly which behaviour changed."),
+  p("**Maintainability (including testability).** The course team, or later students, should be able to change rules safely. Design: every business rule exists once, in a service (Service Layer), and the item lifecycle is one table (State pattern). Rule parameters such as 30 days, 7 days and 3 claims are configuration values. Tests: 96 automated tests with 94% coverage, including both sides of every numeric boundary, so changing a rule shows exactly which behaviour changed."),
 
   h2("8.2 A realistic future change: e-mail notifications"),
   p("The most requested missing feature is that the owner should not have to keep checking the dashboard. The change: “When a claim is approved, rejected or about to lapse, e-mail the claimant. When a new item matches a category the member is watching, e-mail them.”"),
@@ -540,7 +542,7 @@ const s8 = [
 const s9 = [
   h1("9. Conclusion, Contributions and References"),
   h2("9.1 What was achieved"),
-  p("We built CampusFind, a working lost-and-found portal that implements all twelve functional requirements and the complete process from reporting a found item to handing it to its verified owner. The requirements, UML models, architecture and code use the same names and rules, and 88 automated tests, including browser tests run on every push, check the business rules, access control and privacy. The two measurable performance and maintainability targets (NFR1, NFR6) are met. After the three increments we also closed the main limitations we had found: automatic daily maintenance, paged search, officer deactivation, password change and reset, and browser tests. Still incomplete: the usability test with real users (NFR4) and the items listed as limitations in Section 7.3."),
+  p("We built CampusFind, a working lost-and-found portal that implements all twelve functional requirements and the complete process from reporting a found item to handing it to its verified owner. The requirements, UML models, architecture and code use the same names and rules, and 96 automated tests, including browser tests run on every push, check the business rules, access control and privacy. The two measurable performance and maintainability targets (NFR1, NFR6) are met. After the three increments we also closed the main limitations we had found: automatic daily maintenance, paged search, officer deactivation, password change and reset, browser tests, and a Settings page with a night mode. Still incomplete: the usability test with real users (NFR4) and the items listed as limitations in Section 7.3."),
   h2("9.2 Lessons learned"),
   ...bullets([
     "Writing the business rules as a numbered list before coding made the tests almost write themselves: each rule became one or two test cases with clear boundaries.",
