@@ -9,7 +9,7 @@ Design documents: `../report/LostAndFound_Report.docx`, diagrams in `../uml/`.
 cd app
 python3 -m venv .venv                              # once
 .venv/bin/python -m pip install -r requirements.txt  # once
-.venv/bin/flask --app campusfind seed              # demo data (once)
+.venv/bin/flask --app campusfind seed --reset      # fresh demo data (wipes the database)
 .venv/bin/flask --app campusfind run --port 5050   # open http://localhost:5050
 ```
 
@@ -22,6 +22,13 @@ Demo accounts (created by `seed`):
 | Officer | officer@campus.edu   | officer123  |
 | Member  | ayse@campus.edu      | student123  |
 | Member  | mehmet@campus.edu    | student123  |
+| Officer | burak@campus.edu     | officer123  |
+| Member  | zeynep@, can@, selin@, emre@campus.edu | student123 |
+
+Ayşe and Mehmet start with no claims, for the live demo. The other accounts
+own the background data: 18 items (mostly student ID cards from the cafeteria,
+dorms and classrooms) and claims in every state (pending, approved, collected,
+rejected), plus one item the daily job has expired.
 
 ### Daily job (time-based rules BR5, BR6)
 

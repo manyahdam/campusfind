@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CampusFind{% endblock %} · CampusFind</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    // Apply the saved theme before the page draws, so it never flashes white.
+    try { var t = localStorage.getItem("cf-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
 <header class="topbar">
@@ -14,12 +18,8 @@
       <a href="{{ url_for('items.search') }}">Search</a>
       <a href="{{ url_for('items.report') }}">Report found item</a>
       <a href="{{ url_for('items.dashboard') }}">My dashboard</a>
-      <a href="{{ url_for('auth.change_password') }}">Change password</a>
       {% if g.user.is_officer %}<a class="officer-link" href="{{ url_for('officer.dashboard') }}">Officer desk</a>{% endif %}
-      <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
-        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-        <button class="link">Log out ({{ g.user.name }})</button>
-      </form>
+      <a class="settings-link" href="{{ url_for('auth.settings') }}" title="Settings">⚙ {{ g.user.name }}</a>
     {% else %}
       <a href="{{ url_for('auth.login') }}">Log in</a>
       <a href="{{ url_for('auth.register') }}">Register</a>

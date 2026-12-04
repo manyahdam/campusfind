@@ -3,13 +3,13 @@
 [![Tests](https://github.com/manyahdam/campusfind/actions/workflows/tests.yml/badge.svg)](https://github.com/manyahdam/campusfind/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.13-1F6F8B)
 ![Flask](https://img.shields.io/badge/flask-3.0-1A3A56)
-![Coverage](https://img.shields.io/badge/coverage-91%25-1E6B34)
+![Coverage](https://img.shields.io/badge/coverage-94%25-1E6B34)
 
 **A campus lost-and-found portal.** One searchable register of found items, and a
 rule-based process that gets each item back to its real owner, from *“I found a wallet”*
 to *“it’s back with its owner”*.
 
-Software Engineering semester project · [Course code] · [Semester]
+Software Engineering semester project · CSE305 · Fall 2026
 
 ![Officer reviewing claims](docs/screenshots/review-claims.png)
 
@@ -51,7 +51,7 @@ More detail, including the test commands: [`app/README.md`](app/README.md).
 | **Architecture** | Layered monolith: Flask routes → service layer → SQLAlchemy models ([diagram](uml/5_architecture.png)) |
 | **Design patterns** | Service Layer (each business rule lives once), State as a transition table |
 | **Requirements** | 12 functional, 7 non-functional, 9 business rules, with user stories and acceptance criteria |
-| **Testing** | Unit, integration and browser (Playwright) tests, 91% coverage, run on every push |
+| **Testing** | Unit, integration and browser (Playwright) tests, 94% coverage, run on every push |
 | **Process** | Incremental delivery in three increments, tracked with issues and milestones |
 
 UML: [use case](uml/1_use_case.png) · [activity](uml/2_activity_claim.png) ·

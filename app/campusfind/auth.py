@@ -103,11 +103,21 @@ def logout():
 def change_password():
     if request.method == "POST":
         f = request.form
+        from_settings = f.get("from") == "settings"
         try:
             UserService.change_password(g.user, f.get("current"), f.get("new"), f.get("confirm"))
         except BusinessRuleError as e:
             flash(str(e), "error")
+            if from_settings:
+                return render_template("auth/settings.html"), 400
             return render_template("auth/change_password.html"), 400
         flash("Your password has been changed.", "success")
-        return redirect(url_for("items.search"))
+        return redirect(url_for("auth.settings" if from_settings else "items.search"))
     return render_template("auth/change_password.html")
+
+
+@bp.route("/account")
+@login_required
+def settings():
+    """Account details, password, appearance (light/dark) and log out in one place."""
+    return render_template("auth/settings.html")

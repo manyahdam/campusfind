@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="settings">
+  <h1>Settings</h1>
+
+  <section class="card">
+    <h2>Account</h2>
+    <dl>
+      <dt>Name</dt><dd>{{ g.user.name }}</dd>
+      <dt>E-mail</dt><dd>{{ g.user.email }}</dd>
+      <dt>Role</dt><dd>{{ "Officer" if g.user.is_officer else "Member" }}</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Appearance</h2>
+    <p class="muted">Saved in this browser.</p>
+    <div class="theme-choice" role="radiogroup" aria-label="Theme">
+      <label class="check"><input type="radio" name="theme" value="system"> Same as my device</label>
+      <label class="check"><input type="radio" name="theme" value="light"> Light</label>
+      <label class="check"><input type="radio" name="theme" value="dark"> Dark (night mode)</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Change password</h2>
+    <form method="post" action="{{ url_for('auth.change_password') }}">
+      {{ csrf() }}<input type="hidden" name="from" value="settings">
+      <label>Current password
+        <input type="password" name="current" required autocomplete="current-password"></label>
+      <label>New password <small>(at least 8 characters)</small>
+        <input type="password" name="new" minlength="8" required autocomplete="new-password"></label>
+      <label>New password again <input type="password" name="confirm" minlength="8" required autocomplete="new-password"></label>
+      <button class="primary">Change password</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Log out</h2>
+    <p class="muted">Always log out on a shared or library computer.</p>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      {{ csrf() }}<button class="danger">Log out</button>
+    </form>
+  </section>
+</div>
+<script>
+  (function () {
+    var saved = "system";
+    try { saved = localStorage.getItem("cf-theme") || "system"; } catch (e) {}
+    document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+      r.checked = r.value === saved;
+      r.addEventListener("change", function () {
+        var root = document.documentElement;
+        if (r.value === "system") { delete root.dataset.theme; } else { root.dataset.theme = r.value; }
+        try { if (r.value === "system") localStorage.removeItem("cf-theme"); else localStorage.setItem("cf-theme", r.value); } catch (e) {}
+      });
+    });
+  })();
+</script>
+{% endblock %}

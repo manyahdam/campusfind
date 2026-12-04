@@ -4,9 +4,9 @@
 <h2>Three levels, measured results</h2>
 </div>
 <div class="cols3">
-<div class="card rise" style="--i:0"><p class="num">88</p><p class="card-text">automated tests, all passing</p></div>
-<div class="card rise" style="--i:1"><p class="num">91%</p><p class="card-text">code coverage; 91–100% in the services (NFR6 target: 70%)</p></div>
-<div class="card rise" style="--i:2"><p class="num">0.14 s</p><p class="card-text">to search 5,000 items, including inserting them (NFR1 target: 1 s)</p></div>
+<div class="card" style="--i:0"><p class="num">96</p><p class="card-text">automated tests, all passing</p></div>
+<div class="card" style="--i:1"><p class="num">94%</p><p class="card-text">code coverage; 91–100% in the services (NFR6 target: 70%)</p></div>
+<div class="card" style="--i:2"><p class="num">0.14 s</p><p class="card-text">to search 5,000 items, including inserting them (NFR1 target: 1 s)</p></div>
 </div>
 <div class="cols3 grow">
 <div class="card compact">
@@ -22,5 +22,5 @@
 <p class="card-text">Playwright drives Chrome through US1 and US2 as three users. GitHub Actions runs every test on each push.</p>
 </div>
 </div>
-<aside>Explain why these three levels fit a layered app: rules are tested where they live (unit), security and privacy can only be tested through real requests (integration), and the acceptance criteria are checked on the running system. Run “python -m pytest -q” live if time allows; 88 dots in about 12 seconds is convincing.</aside>
+<aside>Explain why these three levels fit a layered app: rules are tested where they live (unit), security and privacy can only be tested through real requests (integration), and the acceptance criteria are checked on the running system. Run “python -m pytest -q” live if time allows; 96 dots in about 14 seconds is convincing.</aside>
 </section>
