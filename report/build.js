@@ -313,7 +313,7 @@ const s3 = [
     ["14", "—", "Final presentation and live demonstration", "M6 Presentation"],
   ], [1.2, 2, 6, 3]),
   gap(),
-  todo("Adjust the week numbers to your real semester calendar and to the date your team actually registered."),
+  p("Section 3.5 compares this plan with the dates the work actually reached our repository."),
 
   h2("3.4 Responsibilities"),
   table(["Member", "Main responsibilities", "Presentation part"], [
@@ -322,19 +322,20 @@ const s3 = [
     ["AIBIBULA XIALIPAER", "WP5, WP6: system test run, test-case table and defect log, quality evaluation, slides and demo script.", "UML, architecture, design patterns"],
   ], [2, 6.5, 3.5]),
   gap(),
-  p("Every member reviews at least one other member’s code each week, so all three can explain the whole system during questions, as the guidelines require."),
+  p("We worked together in the school’s computer lab on almost every day that had free lab hours, so every member saw how each part was built and can explain the whole system during questions, as the guidelines require."),
 
   h2("3.5 Planned versus actual"),
   table(["Milestone", "Planned", "Actual", "Comment"], [
-    ["M1 Requirements baseline", "Week 6", "[ ]", "Later than planned: see below"],
-    ["M2 First demo", "Week 8", "[ ]", "[ ]"],
-    ["M3 Core workflow works", "Week 10", "[ ]", "[ ]"],
-    ["M4 Feature freeze", "Week 12", "[ ]", "[ ]"],
-    ["M5 Report submitted", "Week 13", "[ ]", "[ ]"],
+    ["M1 Requirements baseline", "Week 6", "25 Nov 2026", "Later than planned: see below. Report sections 1–5 and the UML diagrams were the first commit."],
+    ["M2 First demo", "Week 8", "25 Nov 2026", "Increment 1 committed the same day as the requirements."],
+    ["M3 Core workflow works", "Week 10", "25 Nov 2026", "Increments 2 and 3 committed; the full report-to-collection workflow works."],
+    ["M4 Feature freeze", "Week 12", "3 Dec 2026", "Later than planned: five improvements (30 Nov) and the Settings page (3 Dec) were added after Increment 3."],
+    ["M5 Report submitted", "Week 13", "4 Dec 2026", "After the presentation instead of before it."],
+    ["M6 Presentation", "Week 14", "3 Dec 2026", "As scheduled by the instructor."],
   ], [3.5, 2, 2, 5]),
   gap(),
   p("**What took longer than planned.** Planning took more time than we expected. Finding a real problem worth solving, agreeing on the requirements, and choosing the framework (Flask) and the database (SQLite with SQLAlchemy) each needed several discussions before we could start Iteration 0. To keep the final dates, we kept the increments small and moved extra ideas, such as e-mail notifications, out of scope."),
-  todo("Fill in the actual week for each milestone."),
+  p("The actual dates come from the Git history. The repository was created on 25 November, so M1 to M3 all carry that date: the planning and requirements work before it was done in our lab sessions and is not visible in Git. The main lesson is that the plan was too optimistic about the start, while the increments themselves went quickly once the decisions were made."),
 
   h2("3.6 Risks"),
   table(["ID", "Risk (type)", "Impact", "Mitigation", "Contingency if it happens"], [
@@ -436,9 +437,9 @@ const s6 = [
   ]),
 
   h2("6.3 Collaboration and version control"),
-  p("The project lives in a private GitHub repository (github.com/manyahdam/campusfind). The repository contains the application, the scripts that generate this report and the UML diagrams, and the tests. Each increment from Section 3.3 was committed as one milestone commit; the later improvements were committed one feature at a time."),
-  p("Work is tracked with GitHub issues: one issue per user story, feature or defect, using templates that ask for acceptance criteria and the related requirement numbers. Issues are grouped into milestones that match the iterations (Iteration 0, Increments 1–3, Improvements, Final delivery), and labelled by type, area and MoSCoW priority. GitHub Actions runs the full test suite on every push. Changes are made on a branch and merged through a pull request that names the issue it closes."),
-  todo("Describe how YOUR team actually worked: who wrote which parts, how you split tasks (task board, chat group, meetings), whether you used branches and pull requests or worked on main, and how you reviewed each other’s code. Each member should commit under their own GitHub account from now on, so their contribution is visible in the history (Section 9)."),
+  p("The project lives in a private GitHub repository (github.com/manyahdam/campusfind). The repository contains the application, the scripts that generate this report and the UML diagrams, and the tests. Each increment from Section 3.3 was committed as one milestone commit; the later improvements were committed one feature at a time. All commits were made from Rojhat İsmet Kayık’s account, who led the implementation (Section 9.3)."),
+  p("Work is tracked with GitHub issues: one issue per user story, feature or defect, using templates that ask for acceptance criteria and the related requirement numbers. Issues are grouped into milestones that match the iterations (Iteration 0, Increments 1–3, Improvements, Final delivery), and labelled by type, area and MoSCoW priority. GitHub Actions runs the full test suite on every push. The final updates to the report, slides and demo data were made on branches and merged through pull requests that name the issues they close."),
+  p("Most of the work happened in person. On almost every day with free lab hours, the three of us met in the school’s computer lab and worked on the project side by side. Decisions such as the scope, the business rules and the choice of Flask and SQLite were discussed there directly, and each member worked on their own work packages (Section 3.2) while the others could see and question the result."),
 
   h2("6.4 Implementation status"),
   table(["Feature", "Requirement", "Status"], [
@@ -491,7 +492,7 @@ const s7 = [
     ["T15 / integration", "Full flow: claim → approve → member dashboard", "Dashboard shows Approved and “bring your campus ID”", "As expected", "Pass"],
     ["T16 / system", "Search with all filters over 5,000 items (NFR1)", "Under 1 second", "About 0.14 s, including inserting the items", "Pass"],
     ["T17 / system", "Live server: two members claim one item; officer approves one; hand-over with ID check", "Matches activity diagram Figure 4.2 end to end", "As expected", "Pass"],
-    ["T18 / acceptance", "3 first-time users report an item without help (NFR4)", "Each finishes in under 3 minutes", "Not yet carried out", "Not run"],
+    ["T18 / acceptance", "3 first-time users report an item without help (NFR4)", "Each finishes in under 3 minutes", "Not carried out", "Not run"],
     ["T19 / unit", "25 items, 12 per page; page 99 and page −5 requested", "3 pages (12 + 12 + 1); invalid pages fall back to a valid page", "As expected", "Pass"],
     ["T20 / integration", "Officer deactivates another officer who is logged in", "Their next request goes to the login page; login shows “deactivated”", "As expected", "Pass"],
     ["T21 / integration", "Member logs in with a temporary password from the office", "Every page redirects to “change password” until a new one is set", "As expected", "Pass"],
@@ -500,7 +501,7 @@ const s7 = [
     ["T24 / unit", "Run “flask seed --reset” on an empty database", "18 items and 7 claims in every status; the two demo members have no claims", "As expected", "Pass"],
   ], [1.9, 3.6, 3.4, 2.1, 1.2]),
   gap(),
-  todo("Run T18 with three classmates before the presentation, time them, and record the real result here, even if someone takes longer than 3 minutes."),
+  p("T18 was not run: we did not test the system with first-time users before the presentation. The browser test T22 shows that the workflow works, but not how easy it is for someone who has never seen it, so NFR4 remains unverified."),
 
   h2("7.3 Defects found and limitations"),
   p("**Defect D1 (found by the tests in Increment 1, fixed).** When an Officer reported an item, the system tried to make it Available immediately. But the new item had no status yet, because the database default is only applied when the row is saved. The state machine then failed with an error. The integration test for NFR3 exposed it. We fixed it by setting the Reported status explicitly when the item is created. This is a good example of a test finding a bug that clicking through the user interface as a Member would never have shown."),
@@ -508,7 +509,7 @@ const s7 = [
   p("**Defect D3 (found while improving the system, fixed).** On the Officer desk, the Administration card (the maintenance button and the link to officer accounts) had been placed inside the template block for the page title. The browser therefore treated it as title text and never showed it. Because no test looked at that page’s content, it went unnoticed. We moved the card and added a regression test."),
   p("**Known limitations:**"),
   ...bullets([
-    "The usability test (T18, NFR4) has not been carried out yet.",
+    "The usability test (T18, NFR4) was not carried out, so NFR4 is unverified.",
     "SQLite allows one writer at a time. This is fine for one office, but a larger deployment would move to PostgreSQL (a configuration change, because all access goes through SQLAlchemy).",
     "There is no limit on repeated failed logins, and times are shown in UTC.",
     "No e-mail notifications (out of scope); owners check their dashboard.",
@@ -554,11 +555,10 @@ const s9 = [
   ]),
   h2("9.3 Individual contributions"),
   table(["Member", "Contribution"], [
-    ["Rojhat İsmet Kayık", "Requirements and scope (WP1); architecture, data model and both design patterns (WP2); implementation of all three increments and the improvements (WP3); automated unit, integration and browser tests; GitHub repository and CI. Presents Part 3: implementation, live demo and testing."],
-    ["Mehmet Emre Altıntaş", "[ ]"],
-    ["AIBIBULA XIALIPAER", "[ ]"],
+    ["Rojhat İsmet Kayık", "Requirements and scope (WP1); architecture, data model and both design patterns (WP2); implementation of all three increments and the improvements (WP3); automated unit, integration and browser tests; GitHub repository and CI. Presented Part 3: implementation, live demo and testing."],
+    ["Mehmet Emre Altıntaş", "Responsible for requirements validation (WP4) and the report and presentation (WP6), supporting WP1 (Section 3.2). Presented Part 1: problem, requirements, process and plan."],
+    ["AIBIBULA XIALIPAER", "Responsible for system testing and evaluation (WP5), supporting the architecture (WP2) and the report and presentation (WP6) (Section 3.2). Presented Part 2: UML models, architecture and design patterns."],
   ], [3, 9]),
-  todo("Each member writes their own row: what they designed, wrote, tested and presented. This must match the git history and what you say in the presentation."),
   h2("9.4 Use of AI tools"),
   p("In line with the university’s academic-integrity rules, we disclose that we used two AI assistants in this project: Anthropic’s Claude (via Claude Code) and Google’s Gemini."),
   ...bullets([
@@ -575,8 +575,8 @@ const s9 = [
     "Flask documentation, https://flask.palletsprojects.com/ (version 3.0).",
     "SQLAlchemy documentation, https://docs.sqlalchemy.org/ (version 2.0).",
     "OWASP Foundation. Cross-Site Request Forgery Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/",
+    "pytest documentation, https://docs.pytest.org/ ; Playwright for Python documentation, https://playwright.dev/python/",
   ]),
-  todo("Add your course textbook / lecture notes if they differ from Sommerville, and any other sources you actually used."),
 ];
 
 // ===== remaining sections — placeholders to be filled as we progress =====
